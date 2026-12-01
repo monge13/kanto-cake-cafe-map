@@ -32,7 +32,7 @@
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23b23a48"/><path d="M15 37h34l-4 12H19l-4-12z" fill="white"/><path d="M18 28h28l3 8H15l3-8z" fill="%23ffe5e8"/><path d="M23 21h18l4 6H19l4-6z" fill="white"/></svg>'>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -122,13 +122,13 @@
   </script>
   <style>
     :root {
-      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-      --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, sans-serif;
-      --font-display: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      --font-display: "Cormorant Garamond", Georgia, serif;
 
-      --ink: #2b211b;          /* rich patisserie cocoa */
-      --ink-soft: #52433b;     /* warm chocolate */
-      --muted: #847469;        /* cafe mocha */
+      --ink: #1f1a17;          /* deep patisserie cocoa */
+      --ink-soft: #443730;     /* warm chocolate */
+      --muted: #75655a;        /* cafe mocha */
       --line: #ecdcd0;         /* linen line */
       --line-subtle: #f6efe8;
       --paper: #fbf8f5;        /* cream patisserie background */
@@ -157,19 +157,21 @@
       color: var(--ink);
       background: var(--paper);
       font-family: var(--font-sans);
-      letter-spacing: 0.015em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.01em;
       line-height: 1.6;
     }
 
     h1, h2, h3, .shop-name, .conquest-modal h2 {
-      font-family: var(--font-serif);
+      font-family: var(--font-sans);
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: -0.01em;
     }
 
     .app {
       display: grid;
-      grid-template-columns: minmax(360px, 440px) 1fr;
+      grid-template-columns: minmax(420px, 480px) 1fr;
       min-height: 100vh;
     }
 
@@ -179,12 +181,24 @@
       overflow-y: auto;
       overflow-x: hidden;
       max-height: 100vh;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .sheet-scroll-body {
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     header.hero-header {
       padding: 16px 18px 14px;
       border-bottom: 1px solid var(--line);
       background: linear-gradient(180deg, #fffcf9 0%, #fff 100%);
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     .hero-top-row {
@@ -194,6 +208,7 @@
       gap: 8px;
       margin-bottom: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .lang-switch-box {
@@ -250,12 +265,14 @@
 
     .brand-sub {
       font-family: var(--font-sans);
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       font-weight: 700;
       color: var(--caramel);
       text-transform: uppercase;
       margin-bottom: 0;
+      min-width: 0;
+      line-height: 1.4;
     }
 
     .brand-title-wrap {
@@ -263,6 +280,7 @@
       align-items: center;
       gap: 9px;
       margin-bottom: 6px;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -274,11 +292,13 @@
     h1 {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: clamp(21px, 4.4vw, 25px);
+      font-size: clamp(20px, 4.4vw, 24px);
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: 0.02em;
       color: var(--accent-dark);
+      min-width: 0;
+      word-break: break-word;
     }
 
     .lead {
@@ -292,8 +312,12 @@
     .controls {
       padding: 14px 18px 12px;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 11px;
       background: #fff;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     /* 検索バー */
@@ -302,11 +326,16 @@
       align-items: center;
       gap: 6px;
       position: relative;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .search-input-wrap {
       position: relative;
-      flex: 1;
+      flex: 1 1 0%;
+      min-width: 0;
     }
 
     .search-box .search-icon {
@@ -330,6 +359,7 @@
       font: inherit;
       font-size: 13px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+      box-sizing: border-box;
     }
 
     .search-box input[type="search"]:focus {
@@ -372,29 +402,34 @@
     /* カテゴリタブ（船旅ナビの方面タブ風） */
     .category-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       background: #f4ece3;
       padding: 3px;
       border-radius: 10px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     .cat-tab {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       border: none;
       background: transparent;
       border-radius: 8px;
-      padding: 6px 4px;
+      padding: 6px 3px;
       font: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
+      min-width: 0;
+      box-sizing: border-box;
     }
 
     .cat-tab:hover {
@@ -407,14 +442,22 @@
       box-shadow: 0 1px 4px rgba(43, 33, 27, 0.08);
     }
 
+    .cat-tab .tab-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
     .cat-tab .tab-count {
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       background: #ede3d7;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       line-height: 1.3;
+      flex-shrink: 0;
     }
 
     .cat-tab.active .tab-count {
@@ -427,6 +470,8 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .filter-header-label {
@@ -440,6 +485,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .quick-chip {
@@ -614,12 +661,15 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 8px 10px;
       padding: 10px 18px;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       background: #fdfbf9;
       font-size: 12px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     .result-bar-left {
@@ -627,6 +677,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .result-bar-count {
@@ -692,6 +743,7 @@
       align-items: center;
       gap: 8px;
       margin-left: auto;
+      min-width: 0;
     }
 
     .sort-field {
@@ -1273,12 +1325,12 @@
 
     .shop-name {
       margin: 0;
-      font-size: 15px;
-      line-height: 1.35;
-      color: var(--ink);
-      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: #1a1412;
+      font-family: var(--font-sans);
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
       min-width: 0;
       word-break: break-word;
       overflow-wrap: break-word;
@@ -1334,10 +1386,11 @@
       align-items: center;
       min-height: 22px;
       border-radius: 999px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       background: #f5efe8;
-      color: #61554c;
-      font-size: 11px;
+      color: #44372e;
+      font-size: 11.5px;
+      font-weight: 500;
       border: 1px solid transparent;
       line-height: 1.3;
       max-width: 100%;
@@ -1356,7 +1409,8 @@
     .tag.station-tag {
       background: #fdfbf7;
       border-color: #ebdcd0;
-      color: #554433;
+      color: #44372e;
+      font-weight: 600;
     }
 
     .tag.tag-status.status-open {
@@ -1411,25 +1465,26 @@
       border-radius: var(--radius-sm);
       background: linear-gradient(135deg, #fffaf3 0%, #fff4e5 100%);
       border: 1px solid #fed8a6;
-      font-size: 11.5px;
-      line-height: 1.45;
+      font-size: 12px;
+      line-height: 1.5;
       min-width: 0;
       max-width: 100%;
       overflow: hidden;
     }
 
     .card-highlight-label {
-      font-weight: 800;
+      font-weight: 700;
       color: #9c5400;
-      font-size: 10.5px;
+      font-size: 11px;
       white-space: nowrap;
       flex-shrink: 0;
       letter-spacing: 0.02em;
     }
 
     .card-highlight-text {
-      color: #4a3419;
+      color: #3b2814;
       font-weight: 600;
+      font-size: 12px;
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
@@ -1442,10 +1497,10 @@
 
     /* リストビューでの簡潔な説明（2行に収める） */
     .shop-card-desc {
-      margin: 5px 0 0;
-      color: #63584e;
-      font-size: 11.5px;
-      line-height: 1.5;
+      margin: 6px 0 0;
+      color: #43372f;
+      font-size: 12.5px;
+      line-height: 1.6;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -2015,12 +2070,18 @@
 
     .popup h3 {
       margin: 0 0 6px;
-      font-size: 16px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1a1412;
+      font-family: var(--font-sans);
+      letter-spacing: -0.01em;
     }
 
     .popup p {
       margin: 5px 0;
-      color: #3e464a;
+      color: #362e29;
+      font-size: 12.5px;
+      line-height: 1.55;
     }
 
     .popup a {
@@ -2130,63 +2191,70 @@
     @media (max-width: 900px) {
       .app {
         display: block;
+        min-height: 100vh;
+        background: var(--paper);
       }
 
-      main {
-        position: fixed;
-        inset: 0;
-      }
-
-      #map {
-        width: 100%;
-        height: 100%;
-      }
-
+      /* メイン一覧（aside）がスマホの主役画面：自然な縦スクロール */
       aside {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 600;
-        height: calc(100dvh - 52px);
-        height: calc(100vh - 52px);
-        border-right: none;
-        border-top: 1px solid var(--line);
-        border-radius: 16px 16px 0 0;
-        box-shadow: 0 -4px 28px rgba(31, 37, 40, 0.16);
-        overflow: hidden;
-        will-change: transform;
-        transform: translateY(calc(100% - 240px));
-        transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
-        max-height: none;
-        display: flex;
-        flex-direction: column;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100vh;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        position: relative !important;
+        border: none !important;
+        box-shadow: none !important;
+        transform: none !important;
+        padding-bottom: 96px; /* フローティングボタン用の余白 */
       }
 
       .sheet-scroll-body {
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
-        flex: 1 1 auto;
-        min-height: 0;
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
       }
 
-      aside.sheet-open {
-        transform: translateY(0);
-      }
-
-      aside.sheet-collapsed {
-        transform: translateY(calc(100% - 52px));
-      }
-
+      /* 旧ハンドルバーは不要 */
       .sheet-handle {
-        display: flex;
-        flex-shrink: 0;
+        display: none !important;
       }
 
-      .lead { display: none; }
+      /* 通常時は地図を非表示 */
+      main {
+        display: none;
+      }
 
-      /* 注意書きはパネル内フッターへ移動済み。小画面では地図を優先する */
+      /* 「地図で見る」を押した時（.map-active）に地図を全画面展開 */
+      .app.map-active main {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2000 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+      }
+
+      .app.map-active aside {
+        display: none !important;
+      }
+
+      .app.map-active #floatingMapWrap {
+        display: none !important;
+      }
+
+      .lead {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0 0;
+        line-height: 1.6;
+      }
+
+      /* 小画面フッター調整 */
       .map-note {
         display: none;
       }
@@ -2230,12 +2298,14 @@
 
     /* 予約推奨セクション（アフィリエイト・提携ボックス） */
     .booking-section {
-      margin: 28px 0 16px;
-      padding: 20px;
+      margin: 24px 14px 16px;
+      padding: 18px 16px;
       background: #ffffff;
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
+      box-sizing: border-box;
     }
     .booking-header {
       margin-bottom: 14px;
@@ -2340,44 +2410,50 @@
       background: linear-gradient(135deg, #fffdfa 0%, #fcf5eb 100%);
       border: 1px solid #e8d5be;
       border-radius: 10px;
-      padding: 10px 14px;
-      margin: 10px 0 6px;
+      padding: 10px 12px 9px;
+      margin: 4px 0 2px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 7px;
       box-shadow: 0 1px 4px rgba(146, 64, 14, 0.06);
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .b-quick-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
       min-width: 0;
+      width: 100%;
     }
     .b-quick-badge {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #92400e;
       background: #fef3c7;
       border: 1px solid #fde68a;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .b-quick-title {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #451a03;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     .b-quick-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 12px;
+      width: 100%;
+      padding: 6px 10px;
       background: #92400e;
       color: #ffffff !important;
       font-size: 11.5px;
@@ -2386,14 +2462,289 @@
       text-decoration: none;
       white-space: nowrap;
       transition: background 0.15s ease, transform 0.1s ease;
-      flex-shrink: 0;
+      box-sizing: border-box;
     }
     .b-quick-btn:hover {
       background: #78350f;
-      transform: translateY(-1px);
     }
 
-    /* ショップカード内の予約ボタン */
+    /* 特集ガイドクイックナビバー */
+    .guide-quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #fffcf8;
+      border: 1px solid #ebdacf;
+      border-radius: 999px;
+      margin: 2px 0 2px;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      font-size: 11.5px;
+      box-sizing: border-box;
+    }
+    .guide-quick-bar::-webkit-scrollbar { display: none; }
+    .g-quick-label {
+      font-weight: 700;
+      color: var(--caramel);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .g-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .g-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background: #ffffff;
+      border: 1px solid #e2d2c5;
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 11px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .g-chip:hover {
+      background: #fdf2f4;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .g-chip.highlight {
+      background: #fef7ee;
+      border-color: #eed6b8;
+      color: #8c531b;
+      font-weight: 700;
+    }
+
+    /* エリア選択クイックピル */
+    .area-chips-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 6px 0 4px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .area-chips-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 2px;
+    }
+    .area-chips-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .area-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 2px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .area-chips::-webkit-scrollbar { display: none; }
+    .area-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .area-chip:hover {
+      background: #fdf2f4;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .area-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(158, 42, 59, 0.25);
+    }
+    .area-chip.hot-chip {
+      background: #fffcf7;
+      border-color: #eed6b8;
+      color: #8c531b;
+    }
+    .area-chip.hot-chip.is-active {
+      background: #b8782a;
+      border-color: #b8782a;
+      color: #ffffff !important;
+    }
+
+    /* フローティング「地図で見る」「リストに戻る」ボタン */
+    .floating-map-btn-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1500;
+    }
+    .floating-view-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #b23a48 0%, #8c2836 100%);
+      color: #ffffff !important;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      box-shadow: 0 6px 22px rgba(178, 58, 72, 0.38), 0 2px 6px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+    .floating-view-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 26px rgba(178, 58, 72, 0.48);
+    }
+    .floating-view-btn .btn-count {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .floating-view-btn.back-list {
+      background: linear-gradient(135deg, #2b211b 0%, #4a3b32 100%);
+      box-shadow: 0 6px 20px rgba(43, 33, 27, 0.35);
+    }
+
+    /* カード内 Googleマップリンク */
+    .card-mini-map {
+      color: #1a73e8 !important;
+      border-color: #d2e3fc !important;
+      background: #f8faff !important;
+      font-weight: 700 !important;
+    }
+    .card-mini-map:hover {
+      background: #e8f0fe !important;
+    }
+
+    /* ポップアップ内「リストで詳しく見る」ボタン */
+    .popup-jump-list-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 7px 12px;
+      margin: 8px 0 4px;
+      background: #fdf5f5;
+      color: #9e2a3b;
+      border: 1px solid #f8c9d0;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .popup-jump-list-btn:hover {
+      background: #9e2a3b;
+      color: #ffffff;
+      border-color: #9e2a3b;
+    }
+
+    /* デスクトップでは地図が右側に常時見えているためフローティング地図ボタンは非表示 */
+    @media (min-width: 901px) {
+      .floating-map-btn-wrap {
+        display: none !important;
+      }
+    }
+
+    /* インバウンド・ウェルカムバナー（多言語版向け） */
+    .inbound-welcome-banner {
+      margin: 10px 0 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #fffbf5 0%, #fff0f3 100%);
+      border: 1px solid #f2c7ce;
+      box-shadow: 0 2px 8px rgba(158, 42, 59, 0.08);
+    }
+    .inbound-banner-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .inbound-banner-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #9e2a3b;
+      background: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #f6cfd6;
+    }
+    .inbound-banner-title {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2b211b;
+      line-height: 1.35;
+    }
+    .inbound-banner-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #554433;
+    }
+
+    /* 多言語版 店名日英併記スタイル */
+    .shop-name .name-primary {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #1a1412;
+    }
+    .shop-name .name-sub-ja {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #75655a;
+      margin-top: 2px;
+    }
+    .popup h3 .name-primary {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1412;
+      line-height: 1.35;
+    }
+    .popup h3 .name-sub-ja {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #75655a;
+      margin-top: 2px;
+    }
     .card-reserve-row {
       margin-top: 8px;
       padding-top: 8px;
@@ -2453,7 +2804,7 @@
       <div class="sheet-scroll-body">
       <header class="hero-header">
         <div class="hero-top-row">
-          <div class="brand-sub" data-i18n="brandSub">KANTO PÂTISSERIE &amp; SALON DE THÉ GUIDE <span class="header-pr-tag">※提携リンクを含む</span></div>
+          <div class="brand-sub"><span data-i18n="brandSub">関東パティスリー＆サロン・ド・テ案内</span> <span class="header-pr-tag" data-i18n="headerPrTag">※提携リンクを含む</span></div>
           <div class="lang-switch-box">
             <nav class="lang-switch" aria-label="Language"><span class="lang-link is-on" data-lang="ja" lang="ja">日本語</span><a class="lang-link" data-lang="en" href="./en/" hreflang="en" lang="en">English</a><a class="lang-link" data-lang="zh" href="./zh/" hreflang="zh-Hans" lang="zh">简体中文</a><a class="lang-link" data-lang="ko" href="./ko/" hreflang="ko" lang="ko">한국어</a></nav>
           </div>
@@ -2464,6 +2815,15 @@
         </div>
         <p class="lead" data-i18n="lead">東京・神奈川・埼玉・千葉・北関東の名店パティスリーから厳選喫茶・サロンまで198店。今日営業中の店や現在地から探せます。</p>
         <p class="data-note" id="dataNoteJa" hidden data-i18n="dataNote"></p>
+
+        <!-- 多言語版向けインバウンド・ウェルカムバナー -->
+        <div class="inbound-welcome-banner" id="inboundWelcomeBanner" hidden>
+          <div class="inbound-banner-inner">
+            <span class="inbound-banner-badge" data-i18n="inboundBannerBadge">🌸 JAPAN SWEETS GUIDE</span>
+            <div class="inbound-banner-title" data-i18n="inboundBannerTitle">Tokyo & Kanto Cake & Cafe Guide</div>
+            <p class="inbound-banner-desc" data-i18n="inboundBannerDesc">Discover 198 must-visit French-Japanese patisseries, authentic matcha parlors, retro kissaten cafes, and iconic depachika food halls across Tokyo & Kanto.</p>
+          </div>
+        </div>
       </header>
 
       <section class="controls" aria-label="絞り込み">
@@ -2496,6 +2856,28 @@
           </button>
         </div>
 
+        <!-- エリア選択クイックピル（メイン一覧切り替え） -->
+        <div class="area-chips-wrap">
+          <div class="area-chips-header">
+            <span class="filter-header-label" data-i18n="secArea">エリアを選択:</span>
+            <span class="area-chips-hint">横スクロール可 ⇄</span>
+          </div>
+          <div class="area-chips" id="areaChipsBar">
+            <button class="area-chip is-active" type="button" data-area-chip="all" data-i18n="areaAllShort">関東全域</button>
+            <button class="area-chip hot-chip" type="button" data-area-chip="ginza" data-i18n="chipGinza">🏆 銀座・日本橋</button>
+            <button class="area-chip hot-chip" type="button" data-area-chip="jiyugaoka" data-i18n="chipJiyugaoka">🏆 自由が丘</button>
+            <button class="area-chip hot-chip" type="button" data-area-chip="kichijoji" data-i18n="chipKichijoji">🏆 吉祥寺</button>
+            <button class="area-chip" type="button" data-area-chip="tokyo-east" data-i18n="areaBadgeTokyoEast">東京 東側</button>
+            <button class="area-chip" type="button" data-area-chip="tokyo-south" data-i18n="areaBadgeTokyoSouth">東京 南側</button>
+            <button class="area-chip" type="button" data-area-chip="tokyo-west" data-i18n="areaBadgeTokyoWest">東京 西側</button>
+            <button class="area-chip" type="button" data-area-chip="tokyo-north" data-i18n="areaBadgeTokyoNorth">東京 北側</button>
+            <button class="area-chip" type="button" data-area-chip="kanagawa" data-i18n="areaBadgeKanagawa">神奈川</button>
+            <button class="area-chip" type="button" data-area-chip="saitama" data-i18n="areaBadgeSaitama">埼玉</button>
+            <button class="area-chip" type="button" data-area-chip="chiba" data-i18n="areaBadgeChiba">千葉</button>
+            <button class="area-chip" type="button" data-area-chip="north-kanto" data-i18n="areaBadgeNorthKanto">北関東</button>
+          </div>
+        </div>
+
         <!-- アフタヌーンティー・カフェ即時予約バー (一休.com提携) -->
         <div class="booking-quick-bar">
           <div class="b-quick-left">
@@ -2507,6 +2889,19 @@
           </a>
         </div>
 
+        <!-- 特集ガイドクイックバナー -->
+        <div class="guide-quick-bar">
+          <span class="g-quick-label">📖 特集:</span>
+          <div class="g-quick-links">
+            <a href="genre/cafe-salon.html" class="g-chip highlight">☕ カフェ特集</a>
+            <a href="genre/shortcake.html" class="g-chip">🍓 ショートケーキ</a>
+            <a href="genre/montblanc.html" class="g-chip">🌰 モンブラン</a>
+            <a href="genre/retro-cafe.html" class="g-chip">☕ レトロ喫茶</a>
+            <a href="area/" class="g-chip">📍 エリアガイド</a>
+            <a href="genre/" class="g-chip">一覧 ›</a>
+          </div>
+        </div>
+
         <!-- こだわりクイックフィルター（船旅ナビの quick-filters 風） -->
         <div class="quick-filters-wrap">
           <span class="filter-header-label" data-i18n="quickHeader">クイック絞り込み:</span>
@@ -2514,6 +2909,8 @@
             <button class="quick-chip" type="button" data-quick="today" data-i18n="quickToday">🟢 今日営業中</button>
             <button class="quick-chip" type="button" data-quick="top" data-i18n="quickTop">👑 名店・百名店級</button>
             <button class="quick-chip" type="button" data-quick="salon" data-i18n="quickSalon">🪑 イートイン可</button>
+            <button class="quick-chip" type="button" data-quick="matcha" data-i18n="quickMatcha">🍵 抹茶・和スイーツ</button>
+            <button class="quick-chip" type="button" data-quick="retro" data-i18n="quickRetro">☕ 純喫茶・プリン</button>
             <button class="quick-chip" type="button" data-quick="shortcake" data-i18n="quickShortcake">🍓 ショートケーキ</button>
             <button class="quick-chip" type="button" data-quick="montblanc" data-i18n="quickMontblanc">🌰 モンブラン</button>
             <button class="quick-chip" type="button" data-quick="chocolat" data-i18n="quickChocolat">🍫 ショコラ</button>
@@ -2740,9 +3137,12 @@
       </section>
 
       <section class="area-guide" aria-label="エリア別ガイド">
-        <h2>エリア別ガイド</h2>
+        <h2>エリア別ガイド＆特集記事</h2>
         <p class="ag-lead">掲載している198店を、エリアごとの特徴とあわせて紹介します。店名の下は「代表菓子・特徴」と「掲載した理由」です。地図で場所を確認したい場合は、上の検索欄に店名を入力してください。<br>
-        <strong>📖 個別エリアの詳しいガイドページ：</strong><a href="area/">エリア別ガイド一覧</a>（<a href="area/tokyo-east.html">都心東52店</a>・<a href="area/tokyo-south.html">城南41店</a>・<a href="area/tokyo-west.html">多摩38店</a>・<a href="area/tokyo-north.html">城北27店</a>・<a href="area/kanagawa.html">神奈川15店</a>・<a href="area/saitama.html">埼玉10店</a>・<a href="area/chiba.html">千葉8店</a>・<a href="area/kitakanto.html">北関東7店</a>）</p>
+        <div style="background:#fffcf8; border:1px solid #ecdcd0; border-radius:8px; padding:12px 14px; margin:12px 0 16px; font-size:0.9rem; line-height:1.7;">
+          <div style="margin-bottom:6px;"><strong>📍 詳しいエリア別ガイド：</strong><a href="area/">エリア別一覧</a>（<a href="area/ginza.html">銀座・日本橋</a>・<a href="area/jiyugaoka.html">自由が丘</a>・<a href="area/kichijoji.html">吉祥寺</a>・<a href="area/tokyo-east.html">都心東52店</a>・<a href="area/tokyo-south.html">城南41店</a>・<a href="area/tokyo-west.html">多摩38店</a>・<a href="area/tokyo-north.html">城北27店</a>・<a href="area/kanagawa.html">神奈川15店</a>・<a href="area/saitama.html">埼玉10店</a>・<a href="area/chiba.html">千葉8店</a>・<a href="area/kitakanto.html">北関東7店</a>）</div>
+          <div><strong>🍰 ジャンル別特集ガイド：</strong><a href="genre/">特集一覧</a>（<a href="genre/cafe-salon.html">☕ カフェ＆サロン</a>・<a href="genre/shortcake.html">🍓 ショートケーキ</a>・<a href="genre/montblanc.html">🌰 モンブラン</a>・<a href="genre/retro-cafe.html">☕ レトロ純喫茶</a>・<a href="genre/chocolat.html">🍫 ショコラ</a>・<a href="genre/baked-gifts.html">🎁 焼き菓子手土産</a>・<a href="genre/afternoon-tea.html">🫖 アフタヌーンティー</a>）</div>
+        </div></p>
 
         <h3>東京 東側・都心東（52店）</h3>
         <p class="ag-intro">銀座・日本橋から浅草・谷根千、清澄白河までを含むエリアで、掲載数は52店と最多です。性格の異なる街が並んでいるのが特徴で、<strong>銀座（8店）</strong>は銀座ウエストや資生堂パーラーといった老舗洋菓子・喫茶と、フレデリック・カッセルなど百貨店に入る名店が重なるエリア。<strong>日本橋・三越前（4店）</strong>と<strong>東京駅（5店）</strong>は手土産の拠点で、デパ地下・駅ナカのスイーツ売場がまとまっています。一方<strong>清澄白河（5店）</strong>はブルーボトルコーヒーやARiSE COFFEE ROASTERSを中心としたコーヒーの街、<strong>蔵前（4店）</strong>はダンデライオン・チョコレートや喫茶 半月など、歩きながら寄りたい店が集まります。兜町のtealやpatisserie ease、日暮里・谷根千のイナムラショウゾウとカヤバ珈琲のように、ケーキ店とカフェを一日で組み合わせやすいのもこのエリアです。</p>
@@ -2750,54 +3150,54 @@
           <summary>東京 東側・都心東の掲載店52件を見る</summary>
           <ul class="ag-list">
             <li><b>patisserie ease</b><span class="ag-meta">茅場町駅 徒歩2〜3分／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">現代的な生菓子、焼き菓子。日本橋兜町の現代的パティスリー。東側散歩にも足しやすい。</span></li>
-            <li><b>teal</b><span class="ag-meta">茅場町駅 徒歩4〜5分／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">チョコレート、アイスクリーム、ケーキ。兜町・日証館のチョコレート&amp;アイスクリーム店。ケーキランキングだけだと漏れやすい重要候補。</span></li>
-            <li><b>ラ・ローズ・ジャポネ</b><span class="ag-meta">亀有駅 徒歩3〜4分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ピクシー、ピスタチオ×苺。亀有香取神社境内の有名店。カフェ利用も可。</span></li>
-            <li><b>トシ・ヨロイヅカ 東京</b><span class="ag-meta">京橋駅直結 東京駅徒歩5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、カウンターデザート。買うだけでなく、その場で食べる体験込みで強い。</span></li>
-            <li><b>HIGASHIYA GINZA</b><span class="ag-meta">銀座駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">和菓子、棗バター、茶房。ケーキではないが、甘味マップとして外しにくい銀座の上質枠。</span></li>
-            <li><b>トリコロール本店</b><span class="ag-meta">銀座駅 徒歩3分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">老舗喫茶、エクレア、珈琲。銀座のクラシック喫茶。ケーキ散歩の休憩に。</span></li>
-            <li><b>銀座ウエスト 銀座本店</b><span class="ag-meta">銀座駅/新橋駅 徒歩5〜7分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">リーフパイ、ショートケーキ、喫茶。クラシックな銀座の洋菓子・喫茶枠。</span></li>
-            <li><b>資生堂パーラー 銀座本店ショップ</b><span class="ag-meta">銀座駅/新橋駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">チーズケーキ、季節ケーキ、パフェ。銀座の老舗洋菓子。喫茶・レストラン利用も強い。</span></li>
+            <li><b>☕ teal</b><span class="ag-meta">茅場町駅 徒歩4〜5分／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">チョコレート、アイスクリーム、ケーキ。兜町・日証館のチョコレート&amp;アイスクリーム店。ケーキランキングだけだと漏れやすい重要候補。</span></li>
+            <li><b>☕ ラ・ローズ・ジャポネ</b><span class="ag-meta">亀有駅 徒歩3〜4分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ピクシー、ピスタチオ×苺。亀有香取神社境内の有名店。カフェ利用も可。</span></li>
+            <li><b>☕ トシ・ヨロイヅカ 東京</b><span class="ag-meta">京橋駅直結 徒歩東京駅徒歩5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、カウンターデザート。出来立ての感動を味わえるサロン併設。特別なデセール体験が魅力。</span></li>
+            <li><b>☕ HIGASHIYA GINZA</b><span class="ag-meta">銀座駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">和菓子、棗バター、茶房。ケーキではないが、甘味マップとして外しにくい銀座の上質枠。</span></li>
+            <li><b>☕ トリコロール本店</b><span class="ag-meta">銀座駅 徒歩3分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">老舗喫茶、エクレア、珈琲。銀座のクラシック喫茶。ケーキ散歩の休憩に。</span></li>
+            <li><b>☕ 銀座ウエスト 銀座本店</b><span class="ag-meta">銀座駅/新橋駅 徒歩5〜7分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">リーフパイ、ショートケーキ、喫茶。クラシックな銀座の洋菓子・喫茶枠。</span></li>
+            <li><b>☕ 資生堂パーラー 銀座本店ショップ</b><span class="ag-meta">銀座駅/新橋駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">チーズケーキ、季節ケーキ、パフェ。銀座を代表する老舗洋菓子。優雅なサロン喫茶やパフェも格別の味わい。</span></li>
             <li><b>フレデリック・カッセル 銀座三越店</b><span class="ag-meta">銀座駅すぐ 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">ミルフィーユ・ヴァニーユ、フランス菓子。東側広義なら最上位候補。百貨店内で買いやすい。</span></li>
-            <li><b>キルフェボン 東京ドームシティ店</b><span class="ag-meta">後楽園駅/春日駅 徒歩2分前後／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">フルーツタルト。フルーツタルト専門店の代表格。手土産力・目的地性ともに強い。後楽園散歩に組み込みやすい。</span></li>
+            <li><b>キルフェボン 東京ドームシティ店</b><span class="ag-meta">後楽園駅/春日駅 徒歩2分前後／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">フルーツタルト。旬のフルーツを贅沢に使ったタルトが人気の代表格。華やかな手土産やカフェ利用に最適。</span></li>
             <li><b>パティシエ・シマ</b><span class="ag-meta">麹町駅 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、季節のアントルメ。麹町の名店。ケーキランキング常連で東京トップ級の実力。</span></li>
             <li><b>PAYSAGE 日本橋三越本店</b><span class="ag-meta">三越前駅 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">季節の生菓子、焼き菓子。2026年6月オープンの注目店。江藤英樹シェフ系。</span></li>
-            <li><b>ザ マンダリン オリエンタル グルメショップ</b><span class="ag-meta">三越前駅直結 徒歩1分／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">KUMO、ホテルメイドのケーキ。日本橋でホテルメイドの華やかさを狙うなら強い。</span></li>
+            <li><b>☕ ザ マンダリン オリエンタル グルメショップ</b><span class="ag-meta">三越前駅直結 徒歩1分／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">KUMO、ホテルメイドのケーキ。日本橋でホテルメイドの優雅で華やかなケーキに出会える贅沢な一軒。</span></li>
             <li><b>パティシエ・ヒロ ヤマモト</b><span class="ag-meta">篠崎駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、ミルフィーユ、季節ケーキ。江戸川区方面まで広げるなら有力。</span></li>
             <li><b>アヴランシュ・ゲネー</b><span class="ag-meta">春日駅 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">本格フランス菓子、ムース、タルト。東京全体でも上位級。後楽園・小石川散歩に。</span></li>
-            <li><b>EN VEDETTE</b><span class="ag-meta">清澄白河駅 徒歩4〜6分／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">華やかなフランス菓子、ショコラ。清澄白河散歩と相性抜群。見た目も手土産感も強い。</span></li>
+            <li><b>EN VEDETTE</b><span class="ag-meta">清澄白河駅 徒歩4〜6分／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">華やかなフランス菓子、ショコラ。清澄白河散歩と相性抜群。洗練されたビジュアルでギフトにも喜ばれる一軒。</span></li>
             <li><b>リベルターブル 赤坂店</b><span class="ag-meta">赤坂駅 徒歩3分前後／名店・遠征級・手土産</span><span class="ag-desc">ラグジュアリー系ケーキ、焼き菓子。香りや素材の組み合わせが独創的。大人向き。</span></li>
-            <li><b>PÂTISSERIE SATSUKI</b><span class="ag-meta">赤坂見附駅/永田町駅 徒歩3〜5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スーパーメロンショートケーキ。ホテルニューオータニ東京内。ホテルケーキの代表格。</span></li>
-            <li><b>Cafe 1894</b><span class="ag-meta">東京駅/二重橋前駅 徒歩5分前後／名店・遠征級・イートイン/サロン・散歩向き</span><span class="ag-desc">クラシック建築カフェ、ランチ、デザート。三菱一号館美術館隣。建築込みで雰囲気が強い。</span></li>
-            <li><b>パティスリー・サダハル・アオキ・パリ 丸の内店</b><span class="ag-meta">東京駅/二重橋前駅 徒歩3〜5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">マカロン、抹茶系、フランス菓子。東京駅・丸の内で買いやすい有名店。</span></li>
-            <li><b>喫茶 you</b><span class="ag-meta">東銀座駅 徒歩1分／名店・遠征級・イートイン/サロン</span><span class="ag-desc">オムライス、喫茶、デザート。銀座・東銀座の有名喫茶。ケーキ散歩の休憩候補にも。</span></li>
-            <li><b>カフェ・バッハ</b><span class="ag-meta">南千住駅 徒歩10分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー、ケーキ。東京のコーヒー名店。浅草北側まで歩けるなら候補。</span></li>
-            <li><b>イナムラショウゾウ</b><span class="ag-meta">日暮里駅 徒歩2分／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、ショコラ、ムース。東側の名店感が強い。日暮里・谷根千散歩にも。</span></li>
-            <li><b>カヤバ珈琲</b><span class="ag-meta">日暮里駅/根津駅 徒歩8〜10分／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">たまごサンド、喫茶、古民家。谷根千散歩の代表的カフェ。イナムラショウゾウと組みやすい。</span></li>
-            <li><b>オクシタニアル 日本橋浜町店</b><span class="ag-meta">浜町駅/水天宮前駅 浜町駅 徒歩6分/水天宮前駅 徒歩5分／名店・遠征級・手土産</span><span class="ag-desc">マカロン、ムース、焼き菓子。2025年6月、水天宮前の旧店舗跡地からトルナーレ日本橋浜町へ移転リニューアルオープン。シェフ中山和大は旧店舗から継続。</span></li>
+            <li><b>☕ PÂTISSERIE SATSUKI</b><span class="ag-meta">赤坂見附駅/永田町駅 徒歩3〜5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スーパーメロンショートケーキ。ホテルニューオータニ東京内。ホテルケーキの代表格。</span></li>
+            <li><b>☕ Cafe 1894</b><span class="ag-meta">東京駅/二重橋前駅 徒歩5分前後／名店・遠征級・イートイン/サロン・散歩向き</span><span class="ag-desc">クラシック建築カフェ、ランチ、デザート。三菱一号館美術館に隣接。重厚な歴史建築のクラシカルな空間美に浸れる名喫茶。</span></li>
+            <li><b>☕ パティスリー・サダハル・アオキ・パリ 丸の内店</b><span class="ag-meta">東京駅/二重橋前駅 徒歩3〜5分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">マカロン、抹茶系、フランス菓子。東京駅・丸の内で買いやすい有名店。</span></li>
+            <li><b>☕ 喫茶 you</b><span class="ag-meta">東銀座駅 徒歩1分／名店・遠征級・イートイン/サロン</span><span class="ag-desc">オムライス、喫茶、デザート。銀座・東銀座の有名喫茶。ケーキ散歩の休憩候補にも。</span></li>
+            <li><b>☕ カフェ・バッハ</b><span class="ag-meta">南千住駅 徒歩10分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー、ケーキ。東京のコーヒー名店。浅草北側まで歩けるなら候補。</span></li>
+            <li><b>イナムラショウゾウ</b><span class="ag-meta">日暮里駅 徒歩2分／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、ショコラ、ムース。下町エリア屈指の実力派。日暮里・谷根千散歩の立ち寄りにも最適。</span></li>
+            <li><b>☕ カヤバ珈琲</b><span class="ag-meta">日暮里駅/根津駅 徒歩8〜10分／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">たまごサンド、喫茶、古民家。谷根千散歩の代表的カフェ。イナムラショウゾウと組みやすい。</span></li>
+            <li><b>オクシタニアル 日本橋浜町店</b><span class="ag-meta">浜町駅/水天宮前駅 徒歩浜町駅 徒歩6分/水天宮前駅 徒歩5分／名店・遠征級・手土産</span><span class="ag-desc">マカロン、ムース、焼き菓子。2025年6月、水天宮前の旧店舗跡地からトルナーレ日本橋浜町へ移転リニューアルオープン。シェフ中山和大は旧店舗から継続。</span></li>
             <li><b>銀座三越 デパ地下スイーツ</b><span class="ag-meta">銀座駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">フレデリック・カッセル、洋菓子、和菓子、ギフト。銀座のデパ地下定番。既掲載のフレデリック・カッセルもここに入る。</span></li>
             <li><b>松屋銀座 デパ地下スイーツ</b><span class="ag-meta">銀座駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">銀座手土産、和洋菓子、限定菓子。銀座三越と近く、比較して選びやすいデパ地下ハブ。</span></li>
             <li><b>GINZA SIX B2F スイーツ</b><span class="ag-meta">銀座駅/東銀座駅 徒歩2〜3分／デパ地下・手土産・散歩向き</span><span class="ag-desc">高級手土産、チョコレート、焼き菓子。百貨店ではないが銀座の高級スイーツ手土産拠点として重要。</span></li>
             <li><b>日本橋三越本店 デパ地下スイーツ</b><span class="ag-meta">三越前駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">老舗和洋菓子、PAYSAGE、teal、手土産。日本橋のデパ地下ハブ。老舗系と新しめのスイーツをまとめて確認できる。</span></li>
-            <li><b>グランスタ東京 スイーツゾーン</b><span class="ag-meta">東京駅 改札内外／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅ナカ限定菓子、東京土産、焼き菓子。百貨店ではないが東京駅スイーツの最大級ハブ。手土産用途では必須。</span></li>
-            <li><b>大丸東京店 ほっぺタウン</b><span class="ag-meta">東京駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅近スイーツ、ケーキ、焼き菓子、東京土産。東京駅直結のデパ地下ハブ。新幹線前の手土産探しに強い。</span></li>
+            <li><b>グランスタ東京 スイーツゾーン</b><span class="ag-meta">東京駅 徒歩改札内外／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅ナカ限定菓子、東京土産、焼き菓子。百貨店ではないが東京駅スイーツの最大級ハブ。手土産用途では必須。</span></li>
+            <li><b>大丸東京店 ほっぺタウン</b><span class="ag-meta">東京駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅近スイーツ、ケーキ、焼き菓子、東京土産。東京駅直結のデパ地下ハブ。新幹線に乗る前のこだわり手土産探しに最適。</span></li>
             <li><b>日本橋高島屋S.C. デパ地下スイーツ</b><span class="ag-meta">日本橋駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">老舗和洋菓子、焼き菓子、ギフト。日本橋駅直結級の手土産拠点。三越・コレド方面と合わせて回りやすい。</span></li>
-            <li><b>北斎茶房</b><span class="ag-meta">錦糸町駅/両国駅 徒歩10〜12分／散歩向き・イートイン/サロン</span><span class="ag-desc">白玉、あんみつ、わらび餅、かき氷。両国・北斎美術館散歩の甘味休憩に強い。</span></li>
-            <li><b>文明堂カフェ</b><span class="ag-meta">三越前駅 徒歩1分／イートイン/サロン・手土産</span><span class="ag-desc">カステラ、パンケーキ、喫茶。日本橋で休憩と手土産を兼ねられる老舗カフェ。</span></li>
-            <li><b>ARiSE COFFEE ROASTERS</b><span class="ag-meta">清澄白河駅 徒歩5分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー。清澄白河のコーヒー文化を感じる小さな名店。</span></li>
-            <li><b>Blue Bottle Coffee 清澄白河フラッグシップカフェ</b><span class="ag-meta">清澄白河駅 徒歩8分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、ワッフル、グッズ。清澄白河コーヒー散歩の定番。広めで使いやすい。</span></li>
-            <li><b>fukadaso CAFE</b><span class="ag-meta">清澄白河駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">リノベカフェ、焼き菓子、ランチ。古建築リノベの雰囲気が良い。清澄庭園散歩と相性が良い。</span></li>
-            <li><b>iki ESPRESSO</b><span class="ag-meta">清澄白河駅/森下駅 徒歩5〜7分／散歩向き・イートイン/サロン</span><span class="ag-desc">エスプレッソ、ブランチ、パンケーキ。軽食までしっかり。深川・清澄白河散歩に組みやすい。</span></li>
-            <li><b>FEBRUARY CAFE</b><span class="ag-meta">浅草駅/田原町駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">トースト、プリン、コーヒー。浅草散歩で使いやすい人気カフェ。</span></li>
-            <li><b>WESTSIDE COFFEE</b><span class="ag-meta">浅草橋駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、プリン、チーズケーキ。浅草橋側まで抜ける散歩に合うカフェ。</span></li>
-            <li><b>COFFEE WRIGHTS 蔵前</b><span class="ag-meta">蔵前駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">スペシャルティコーヒー。豆・抽出寄り。蔵前でコーヒーを主役にするなら候補。</span></li>
-            <li><b>Nui. HOSTEL &amp; BAR LOUNGE</b><span class="ag-meta">蔵前駅 徒歩4分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、軽食、ラウンジ。広めで散歩途中に休みやすい。夜の雰囲気も良い。</span></li>
-            <li><b>ダンデライオン・チョコレート ファクトリー&amp;カフェ蔵前</b><span class="ag-meta">蔵前駅 徒歩3分／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">Bean to Barチョコレート、ホットチョコレート。蔵前散歩の定番休憩地点。チョコ好きなら目的地になる。</span></li>
-            <li><b>喫茶 半月</b><span class="ag-meta">蔵前駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">季節菓子、シュー、喫茶。大人っぽい空気感の喫茶。蔵前の目的地カフェ枠。</span></li>
-            <li><b>from afar</b><span class="ag-meta">田原町駅/蔵前駅 徒歩4〜7分／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、季節タルト、花。浅草・蔵前散歩に合う雰囲気カフェ。</span></li>
-            <li><b>M&amp;C Cafe 丸の内オアゾ</b><span class="ag-meta">東京駅 徒歩1分／イートイン/サロン・散歩向き</span><span class="ag-desc">ハヤシライス、カフェ、丸善併設。東京駅近くで本屋と組み合わせやすいカフェ。</span></li>
-            <li><b>HAGI CAFE</b><span class="ag-meta">日暮里駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">リノベカフェ、ランチ、スイーツ。谷中の宿泊施設HAGISO内。谷根千散歩向き。</span></li>
-            <li><b>CHILL OUT COFFEE&amp;...RECORDS</b><span class="ag-meta">両国駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、レコード。両国で小さく雰囲気のあるコーヒー休憩ならここ。</span></li>
-            <li><b>両国テラスカフェ</b><span class="ag-meta">両国駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">カフェ、ランチ、テラス。旧安田庭園・国技館近くで休憩しやすい。</span></li>
+            <li><b>☕ 北斎茶房</b><span class="ag-meta">錦糸町駅/両国駅 徒歩10〜12分／散歩向き・イートイン/サロン</span><span class="ag-desc">白玉、あんみつ、わらび餅、かき氷。両国・北斎美術館散歩の甘味休憩にぴったり。落ち着く和カフェ。</span></li>
+            <li><b>☕ 文明堂カフェ</b><span class="ag-meta">三越前駅 徒歩1分／イートイン/サロン・手土産</span><span class="ag-desc">カステラ、パンケーキ、喫茶。日本橋で休憩と手土産を兼ねられる老舗カフェ。</span></li>
+            <li><b>☕ ARiSE COFFEE ROASTERS</b><span class="ag-meta">清澄白河駅 徒歩5分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー。清澄白河のコーヒー文化を感じる小さな名店。</span></li>
+            <li><b>☕ Blue Bottle Coffee 清澄白河フラッグシップカフェ</b><span class="ag-meta">清澄白河駅 徒歩8分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、ワッフル、グッズ。清澄白河コーヒー散歩の定番。広めで使いやすい。</span></li>
+            <li><b>☕ fukadaso CAFE</b><span class="ag-meta">清澄白河駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">リノベカフェ、焼き菓子、ランチ。古建築リノベの雰囲気が良い。清澄庭園散歩と相性が良い。</span></li>
+            <li><b>☕ iki ESPRESSO</b><span class="ag-meta">清澄白河駅/森下駅 徒歩5〜7分／散歩向き・イートイン/サロン</span><span class="ag-desc">エスプレッソ、ブランチ、パンケーキ。軽食までしっかり。深川・清澄白河散歩に組みやすい。</span></li>
+            <li><b>☕ FEBRUARY CAFE</b><span class="ag-meta">浅草駅/田原町駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">トースト、プリン、コーヒー。浅草散歩で使いやすい人気カフェ。</span></li>
+            <li><b>☕ WESTSIDE COFFEE</b><span class="ag-meta">浅草橋駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、プリン、チーズケーキ。浅草橋側まで抜ける散歩に合うカフェ。</span></li>
+            <li><b>☕ COFFEE WRIGHTS 蔵前</b><span class="ag-meta">蔵前駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">スペシャルティコーヒー。豆・抽出寄り。蔵前でコーヒーを主役にするなら候補。</span></li>
+            <li><b>☕ Nui. HOSTEL &amp; BAR LOUNGE</b><span class="ag-meta">蔵前駅 徒歩4分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、軽食、ラウンジ。広めで散歩途中に休みやすい。夜の雰囲気も良い。</span></li>
+            <li><b>☕ ダンデライオン・チョコレート ファクトリー&amp;カフェ蔵前</b><span class="ag-meta">蔵前駅 徒歩3分／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">Bean to Barチョコレート、ホットチョコレート。蔵前散歩の定番休憩地点。チョコ好きなら目的地になる。</span></li>
+            <li><b>☕ 喫茶 半月</b><span class="ag-meta">蔵前駅 徒歩2分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">季節菓子、シュー、喫茶。大人っぽい空気感の喫茶。蔵前の目的地カフェ枠。</span></li>
+            <li><b>☕ from afar</b><span class="ag-meta">田原町駅/蔵前駅 徒歩4〜7分／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、季節タルト、花。浅草・蔵前散歩に合う雰囲気カフェ。</span></li>
+            <li><b>☕ M&amp;C Cafe 丸の内オアゾ</b><span class="ag-meta">東京駅 徒歩1分／イートイン/サロン・散歩向き</span><span class="ag-desc">ハヤシライス、カフェ、丸善併設。東京駅近くで本屋と組み合わせやすいカフェ。</span></li>
+            <li><b>☕ HAGI CAFE</b><span class="ag-meta">日暮里駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">リノベカフェ、ランチ、スイーツ。谷中の宿泊施設HAGISO内。谷根千散歩向き。</span></li>
+            <li><b>☕ CHILL OUT COFFEE&amp;...RECORDS</b><span class="ag-meta">両国駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、レコード。両国で小さく雰囲気のあるコーヒー休憩ならここ。</span></li>
+            <li><b>☕ 両国テラスカフェ</b><span class="ag-meta">両国駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">カフェ、ランチ、テラス。旧安田庭園・国技館近くで休憩しやすい。</span></li>
             <li><b>CONFECT-CONCEPT</b><span class="ag-meta">稲荷町駅 徒歩3分／散歩向き・手土産</span><span class="ag-desc">フィナンシェ、タルト、焼き菓子。焼き菓子好きなら入れておきたい稲荷町の候補。</span></li>
             <li><b>ル・グッテ</b><span class="ag-meta">浅草橋駅 徒歩1〜2分／散歩向き・手土産</span><span class="ag-desc">シュー、カヌレ、プリン。営業日が限られる小さな人気店。訪問前確認必須。</span></li>
             <li><b>Patisserie FOBS</b><span class="ag-meta">大江戸線 蔵前駅 徒歩1分／散歩向き・手土産</span><span class="ag-desc">ゴーフレット、ミルフィーユ、サバラン。両国・蔵前散歩に組み込みやすい実力派。</span></li>
@@ -2809,42 +3209,42 @@
         <details class="ag-details">
           <summary>東京 南側・城南の掲載店41件を見る</summary>
           <ul class="ag-list">
-            <li><b>ogawa coffee laboratory 下北沢</b><span class="ag-meta">下北沢駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、体験型ラボ。豆選び・抽出体験寄り。下北沢散歩に組み込みやすい。</span></li>
-            <li><b>MATTERHORN</b><span class="ag-meta">学芸大学駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ダミエ、バウムクーヘン、クラシック洋菓子。学芸大学の老舗名店。城南の洋菓子史としても外せない。</span></li>
-            <li><b>LESS</b><span class="ag-meta">恵比寿駅 徒歩6分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">パネトーネ、焼き菓子、ケーキ。ケーキ店ランキングだけでは漏れやすい、恵比寿の個性派スイーツ店。</span></li>
-            <li><b>パティスリー レザネフォール 恵比寿本店</b><span class="ag-meta">恵比寿駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。恵比寿の実力派。華やかさと買いやすさのバランスが良い。</span></li>
-            <li><b>猿田彦珈琲 恵比寿本店</b><span class="ag-meta">恵比寿駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー。有名カフェ枠として入れておきたい本店。</span></li>
-            <li><b>アンジェリーナ 原宿ハラカド店</b><span class="ag-meta">原宿駅 徒歩1分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">モンブラン、ショコラ・ショー。1903年創業パリの老舗サロン・ド・テ。名物モンブランをその場で味わえる体験価値の高い店。</span></li>
+            <li><b>☕ ogawa coffee laboratory 下北沢</b><span class="ag-meta">下北沢駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、体験型ラボ。豆選び・抽出体験寄り。下北沢散歩に組み込みやすい。</span></li>
+            <li><b>☕ MATTERHORN</b><span class="ag-meta">学芸大学駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ダミエ、バウムクーヘン、クラシック洋菓子。学芸大学の老舗名店。城南の洋菓子史としても外せない。</span></li>
+            <li><b>☕ LESS</b><span class="ag-meta">恵比寿駅 徒歩6分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">パネトーネ、焼き菓子、ケーキ。ケーキ店ランキングだけでは漏れやすい、恵比寿の個性派スイーツ店。</span></li>
+            <li><b>☕ パティスリー レザネフォール 恵比寿本店</b><span class="ag-meta">恵比寿駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。恵比寿の実力派。華やかさと買いやすさのバランスが良い。</span></li>
+            <li><b>☕ 猿田彦珈琲 恵比寿本店</b><span class="ag-meta">恵比寿駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー。有名カフェ枠として入れておきたい本店。</span></li>
+            <li><b>☕ アンジェリーナ 原宿ハラカド店</b><span class="ag-meta">原宿駅 徒歩1分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">モンブラン、ショコラ・ショー。1903年創業パリの老舗サロン・ド・テ。名物モンブランをその場で味わえる体験価値の高い店。</span></li>
             <li><b>レ・カカオ</b><span class="ag-meta">五反田駅/大崎広小路駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">チョコレート、ケーキ、焼き菓子。ショコラ文脈で拾うべき城南の重要候補。</span></li>
             <li><b>パティスリー リョーコ</b><span class="ag-meta">高輪台駅 徒歩3分／名店・遠征級・手土産</span><span class="ag-desc">予約制ケーキ、ショコラ、焼き菓子。東京トップ級。予約難度込みで遠征級。</span></li>
-            <li><b>ダロワイヨ 自由が丘本店</b><span class="ag-meta">自由が丘駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">オペラ、マカロン、フランス菓子。パリ発の老舗フランス菓子ブランドの日本本店。自由が丘パティスリー巡りに厚みを足す一店。</span></li>
-            <li><b>パティスリー・パリセヴェイユ</b><span class="ag-meta">自由が丘駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、ムース、タルト。自由が丘を代表する名店。東京全体でも上位級。</span></li>
-            <li><b>モンサンクレール</b><span class="ag-meta">自由が丘駅 徒歩10分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">セラヴィ、ショコラ、季節ケーキ。辻口博啓シェフの有名店。自由が丘パティスリー巡りの中心。</span></li>
-            <li><b>茶亭 羽當</b><span class="ag-meta">渋谷駅 徒歩7分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">ネルドリップ、シフォンケーキ、喫茶。東京喫茶の代表格。ケーキより空間と珈琲の名店枠。</span></li>
-            <li><b>しろたえ 赤坂</b><span class="ag-meta">赤坂見附駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">レアチーズケーキ、シュークリーム、喫茶。クラシックなチーズケーキ名店。城南・都心南側の老舗枠。</span></li>
-            <li><b>Cafe Facon 中目黒本店</b><span class="ag-meta">中目黒駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー、ケーキ。中目黒のコーヒー名店。ケーキ巡りの休憩地点としても強い。</span></li>
-            <li><b>ONIBUS COFFEE 中目黒店</b><span class="ag-meta">中目黒駅 徒歩2分前後／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">スペシャルティコーヒー、豆。中目黒のコーヒー定番。カカオエット・パリと近い。</span></li>
+            <li><b>☕ ダロワイヨ 自由が丘本店</b><span class="ag-meta">自由が丘駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">オペラ、マカロン、フランス菓子。パリ発の老舗フランス菓子ブランドの日本本店。自由が丘パティスリー巡りに厚みを足す一店。</span></li>
+            <li><b>☕ パティスリー・パリセヴェイユ</b><span class="ag-meta">自由が丘駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、ムース、タルト。自由が丘を代表する名店。東京全体でも上位級。</span></li>
+            <li><b>☕ モンサンクレール</b><span class="ag-meta">自由が丘駅 徒歩10分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">セラヴィ、ショコラ、季節ケーキ。辻口博啓シェフの有名店。自由が丘パティスリー巡りの中心。</span></li>
+            <li><b>☕ 茶亭 羽當</b><span class="ag-meta">渋谷駅 徒歩7分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">ネルドリップ、シフォンケーキ、喫茶。東京喫茶の代表格。ケーキより空間と珈琲の名店枠。</span></li>
+            <li><b>☕ しろたえ 赤坂</b><span class="ag-meta">赤坂見附駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">レアチーズケーキ、シュークリーム、喫茶。クラシックなチーズケーキ名店。城南・都心南側の老舗枠。</span></li>
+            <li><b>☕ Cafe Facon 中目黒本店</b><span class="ag-meta">中目黒駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">自家焙煎コーヒー、ケーキ。中目黒の自家焙煎珈琲の名店。上質な一杯とともにケーキ巡りの余韻に浸れる。</span></li>
+            <li><b>☕ ONIBUS COFFEE 中目黒店</b><span class="ag-meta">中目黒駅 徒歩2分前後／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">スペシャルティコーヒー、豆。中目黒のコーヒー定番。カカオエット・パリと近い。</span></li>
             <li><b>パティスリー カカオエット・パリ</b><span class="ag-meta">中目黒駅 徒歩6分前後／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">シューキューブ、ムース、フランス菓子。中目黒散歩に入れやすい人気パティスリー。</span></li>
             <li><b>アディクト オ シュクル</b><span class="ag-meta">都立大学駅 徒歩5分前後／名店・遠征級・手土産</span><span class="ag-desc">ミルフィーユ、タルト、焼き菓子。猫モチーフも印象的な人気パティスリー。</span></li>
             <li><b>パティスリー ジュンウジタ</b><span class="ag-meta">都立大学駅/学芸大学駅 徒歩15分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、タルト、焼き菓子。碑文谷の人気パティスリー。都立大学・学芸大学エリアの重要候補。</span></li>
-            <li><b>PÂTISSERIE ASAKO IWAYANAGI</b><span class="ag-meta">等々力駅 徒歩3分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">パフェ、季節の生菓子、焼き菓子。サロン体験込みで東京トップ級。</span></li>
+            <li><b>☕ PÂTISSERIE ASAKO IWAYANAGI</b><span class="ag-meta">等々力駅 徒歩3分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">パフェ、季節の生菓子、焼き菓子。サロン体験込みで東京トップ級。</span></li>
             <li><b>メゾン・ダーニ 白金</b><span class="ag-meta">白金高輪駅 徒歩6分前後／名店・遠征級・手土産</span><span class="ag-desc">ガトーバスク、焼き菓子、ケーキ。焼き菓子名店。生ケーキ軸だけだと漏れやすい白金候補。</span></li>
             <li><b>ショコラティエ・エリカ</b><span class="ag-meta">白金台駅 徒歩8分前後／名店・遠征級・手土産</span><span class="ag-desc">マ・ボンヌ、チョコレート。白金の老舗ショコラ。ケーキ店ではないが手土産・甘味地図では重要。</span></li>
-            <li><b>オーボンヴュータン 尾山台店</b><span class="ag-meta">尾山台駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシックなフランス菓子、焼き菓子。日本のフランス菓子史を語るうえで外せない老舗名店。</span></li>
-            <li><b>UN GRAIN</b><span class="ag-meta">表参道駅 徒歩12分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">ミニャルディーズ、焼き菓子、ケーキ。小さな菓子のコース感がある南青山の個性派。手土産にも強い。</span></li>
-            <li><b>ピエール・エルメ・パリ 青山</b><span class="ag-meta">表参道駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">イスパハン、マカロン、ケーキ。華やかさと手土産力の強い世界的パティスリー。</span></li>
+            <li><b>☕ オーボンヴュータン 尾山台店</b><span class="ag-meta">尾山台駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシックなフランス菓子、焼き菓子。日本のフランス菓子史を語るうえで外せない老舗名店。</span></li>
+            <li><b>☕ UN GRAIN</b><span class="ag-meta">表参道駅 徒歩12分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">ミニャルディーズ、焼き菓子、ケーキ。宝石のように美しい一口菓子「ミニャルディーズ」が並ぶ南青山の名店。特別な手土産に。</span></li>
+            <li><b>☕ ピエール・エルメ・パリ 青山</b><span class="ag-meta">表参道駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">イスパハン、マカロン、ケーキ。世界中を魅了する独創性と華やかさ。極上のギフトやご褒美スイーツに。</span></li>
             <li><b>équilibre</b><span class="ag-meta">不動前駅 徒歩2分前後／名店・遠征級・手土産</span><span class="ag-desc">現代的な生菓子、焼き菓子、ショコラ。城南で必ず拾いたい徳永純司シェフの人気店。見た目と香りの完成度が高い。</span></li>
-            <li><b>パティスリィ ドゥ・ボン・クーフゥ 武蔵小山本店</b><span class="ag-meta">武蔵小山駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ケーキ、焼き菓子、予約制パフェ。武蔵小山の隠れ家的パティスリー。イートインとパフェ文脈でも強い。</span></li>
+            <li><b>☕ パティスリィ ドゥ・ボン・クーフゥ 武蔵小山本店</b><span class="ag-meta">武蔵小山駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ケーキ、焼き菓子、予約制パフェ。地下サロンで味わう贅沢な月替わりパフェや生ケーキが評判の隠れ家パティスリー。</span></li>
             <li><b>Ryoura</b><span class="ag-meta">用賀駅 徒歩3分／名店・遠征級・手土産</span><span class="ag-desc">正統派フランス菓子、季節ケーキ。世田谷方面の実力派。華やかで完成度が高い。</span></li>
             <li><b>アトレ恵比寿 スイーツ</b><span class="ag-meta">恵比寿駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅ビルスイーツ、手土産、カフェ。デパ地下ではないが恵比寿駅直結の実用スイーツハブとして追加。</span></li>
-            <li><b>渋谷 東急フードショー</b><span class="ag-meta">渋谷駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">渋谷駅直結スイーツ、惣菜、手土産。渋谷のデパ地下・駅近スイーツ拠点。乗り換え前の手土産に強い。</span></li>
+            <li><b>渋谷 東急フードショー</b><span class="ag-meta">渋谷駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">渋谷駅直結スイーツ、惣菜、手土産。渋谷駅直結のデパ地下スイーツ拠点。お出かけや乗り換え時の手土産調達に重宝。</span></li>
             <li><b>渋谷スクランブルスクエア ショップ&amp;レストラン</b><span class="ag-meta">渋谷駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅直結スイーツ、限定手土産、カフェ。渋谷駅直結の新しめ手土産ハブ。東急フードショーと合わせて確認したい。</span></li>
             <li><b>二子玉川高島屋 デパ地下スイーツ</b><span class="ag-meta">二子玉川駅 徒歩2分／デパ地下・手土産・散歩向き</span><span class="ag-desc">城南手土産、洋菓子、和菓子、フードフロア。世田谷南側の百貨店スイーツ拠点。二子玉川散歩や帰省手土産に使いやすい。</span></li>
-            <li><b>A WORKS</b><span class="ag-meta">学芸大学駅 徒歩8分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">チーズケーキ、カフェ。学芸大学の個性派チーズケーキカフェ。ケーキ店以外の人気甘味枠。</span></li>
-            <li><b>Little Toy Box</b><span class="ag-meta">駒沢大学駅 徒歩6分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、焼き菓子、ミニマルカフェ。駒沢・世田谷散歩に向く小さな人気カフェ。</span></li>
-            <li><b>カフェ マメヒコ 三軒茶屋店</b><span class="ag-meta">三軒茶屋駅 徒歩3分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">珈琲、豆、喫茶、食事。三軒茶屋でゆっくり過ごすカフェ候補。</span></li>
-            <li><b>パティスリー・シュシュクリエ 三軒茶屋店</b><span class="ag-meta">三軒茶屋駅 徒歩7分前後／手土産・イートイン/サロン</span><span class="ag-desc">シュークリーム、季節ケーキ。世田谷散歩で使いやすいパティスリー。</span></li>
-            <li><b>Cafe Lisette 二子玉川店</b><span class="ag-meta">二子玉川駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">プリンアラモード、ケーキ、カフェ。二子玉川でスイーツ休憩に使いやすい人気カフェ。</span></li>
+            <li><b>☕ A WORKS</b><span class="ag-meta">学芸大学駅 徒歩8分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">チーズケーキ、カフェ。学芸大学の個性派チーズケーキカフェ。ケーキ店以外の人気甘味枠。</span></li>
+            <li><b>☕ Little Toy Box</b><span class="ag-meta">駒沢大学駅 徒歩6分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、焼き菓子、ミニマルカフェ。駒沢・世田谷散歩に向く小さな人気カフェ。</span></li>
+            <li><b>☕ カフェ マメヒコ 三軒茶屋店</b><span class="ag-meta">三軒茶屋駅 徒歩3分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">珈琲、豆、喫茶、食事。三軒茶屋でゆっくり過ごすカフェ候補。</span></li>
+            <li><b>☕ パティスリー・シュシュクリエ 三軒茶屋店</b><span class="ag-meta">三軒茶屋駅 徒歩7分前後／手土産・イートイン/サロン</span><span class="ag-desc">シュークリーム、季節ケーキ。世田谷散歩で使いやすいパティスリー。</span></li>
+            <li><b>☕ Cafe Lisette 二子玉川店</b><span class="ag-meta">二子玉川駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">プリンアラモード、ケーキ、カフェ。二子玉川でスイーツ休憩に使いやすい人気カフェ。</span></li>
             <li><b>パティスリー ナオキ 深沢店</b><span class="ag-meta">駒沢大学駅 徒歩15分前後／手土産・散歩向き</span><span class="ag-desc">生ケーキ、焼き菓子、季節菓子。駒沢・深沢の街パティスリー候補。世田谷南側の穴埋めに。</span></li>
             <li><b>ラ・ファミーユ</b><span class="ag-meta">若林駅 徒歩3分前後／手土産・散歩向き</span><span class="ag-desc">シフォンケーキ、焼き菓子。西池袋から世田谷・若林へ移転したシフォンケーキ専門店。ケーキ百名店系とは別軸で拾いたい一本勝負の店。売り切れ次第終了。</span></li>
             <li><b>パティスリー1904 ディズヌフソンキャトル</b><span class="ag-meta">池尻大橋駅 徒歩7分前後／手土産・散歩向き</span><span class="ag-desc">生ケーキ、焼き菓子、シュークリーム。目黒川・池尻大橋方面の街歩きで使いやすいパティスリー。</span></li>
@@ -2858,41 +3258,41 @@
         <details class="ag-details">
           <summary>東京 西側・多摩の掲載店38件を見る</summary>
           <ul class="ag-list">
-            <li><b>パティスリー ノリエット</b><span class="ag-meta">下高井戸駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシックフランス菓子、焼き菓子。下高井戸の老舗実力派。喫茶利用も可能。</span></li>
-            <li><b>LIGHT UP COFFEE 吉祥寺</b><span class="ag-meta">吉祥寺駅 徒歩8分前後／名店・遠征級・散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、豆。吉祥寺のコーヒー目的地。ケーキ巡りの休憩にも。</span></li>
+            <li><b>☕ パティスリー ノリエット</b><span class="ag-meta">下高井戸駅 徒歩3分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシックフランス菓子、焼き菓子。下高井戸の老舗実力派。喫茶利用も可能。</span></li>
+            <li><b>☕ LIGHT UP COFFEE 吉祥寺</b><span class="ag-meta">吉祥寺駅 徒歩8分前後／名店・遠征級・散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、豆。吉祥寺のコーヒー目的地。ケーキ巡りの休憩にも。</span></li>
             <li><b>レピキュリアン</b><span class="ag-meta">吉祥寺駅 徒歩4分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、ミルフィーユ、焼き菓子。吉祥寺を代表するパティスリー候補。営業日確認推奨。</span></li>
-            <li><b>A.K Labo</b><span class="ag-meta">吉祥寺駅/三鷹駅 徒歩15分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、焼き菓子、カフェ。吉祥寺・三鷹エリアの有名パティスリー。喫茶利用も候補。</span></li>
+            <li><b>☕ A.K Labo</b><span class="ag-meta">吉祥寺駅/三鷹駅 徒歩15分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、焼き菓子、カフェ。吉祥寺・三鷹エリアの有名パティスリー。喫茶利用も候補。</span></li>
             <li><b>パティスリー メゾンドゥース</b><span class="ag-meta">京王堀之内駅 徒歩8分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、焼き菓子、季節ケーキ。八王子・多摩ニュータウン方面で入れたい実力派。</span></li>
             <li><b>パティスリー ラブリコチエ</b><span class="ag-meta">高円寺駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、フランス菓子、焼き菓子。高円寺・杉並方面でまず入れたい人気パティスリー。</span></li>
             <li><b>パティスリー ドゥ シェフ フジウ 高幡不動本店</b><span class="ag-meta">高幡不動駅 徒歩2分前後／名店・遠征級・手土産</span><span class="ag-desc">クラシックフランス菓子、焼き菓子。国立店だけでなく本店も西側の重要候補。京王線沿いで寄りやすい。</span></li>
             <li><b>パティスリー ドゥ シェフ フジウ 国立店</b><span class="ag-meta">国立駅 徒歩5分前後／名店・遠征級・手土産</span><span class="ag-desc">クラシックフランス菓子、焼き菓子。多摩・国立方面の名店候補。中央線西側を厚くする一店。</span></li>
-            <li><b>パティスリー レ・アントルメ国立</b><span class="ag-meta">国立駅 徒歩12分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、アントルメ、焼き菓子。国立の代表的パティスリー。中央線西側を厚くする一店。</span></li>
+            <li><b>☕ パティスリー レ・アントルメ国立</b><span class="ag-meta">国立駅 徒歩12分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">フランス菓子、アントルメ、焼き菓子。国立の代表的パティスリー。中央線西側を厚くする一店。</span></li>
             <li><b>マ・プリエール</b><span class="ag-meta">三鷹駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">チョコレート、ケーキ、焼き菓子。ショコラ文脈で西側の重要店。ケーキ専用ランキングだけだと漏れやすい。</span></li>
             <li><b>ロートンヌ 秋津本店</b><span class="ag-meta">秋津駅/新秋津駅 徒歩1〜3分／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。多摩北側まで見るなら外しにくい有名店。秋津駅近で遠征しやすい。</span></li>
-            <li><b>パティスリー ル・ジャルダン・ブルー</b><span class="ag-meta">小田急多摩センター駅 徒歩15分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。多摩センター方面の代表的パティスリー。車利用でも候補。</span></li>
+            <li><b>☕ パティスリー ル・ジャルダン・ブルー</b><span class="ag-meta">小田急多摩センター駅 徒歩15分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。多摩センター方面の代表的パティスリー。車利用でも候補。</span></li>
             <li><b>伊勢丹新宿店 デパ地下スイーツ</b><span class="ag-meta">新宿三丁目駅 徒歩1分／デパ地下・名店・遠征級・手土産</span><span class="ag-desc">名店級スイーツ、チョコレート、季節催事、手土産。東京デパ地下スイーツの中心格。限定・催事・ギフトの強さが突出する。</span></li>
-            <li><b>成城アルプス</b><span class="ag-meta">成城学園前駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">モカロール、クラシック洋菓子、喫茶。成城の老舗名店。小田急線西側の甘味地図では重要。</span></li>
+            <li><b>☕ 成城アルプス</b><span class="ag-meta">成城学園前駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">モカロール、クラシック洋菓子、喫茶。成城の老舗名店。小田急線西側の甘味地図では重要。</span></li>
             <li><b>ル・ププラン</b><span class="ag-meta">聖蹟桜ヶ丘駅 徒歩4分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、焼き菓子。多摩方面まで含めるなら入れたい名店候補。</span></li>
-            <li><b>Tea&amp;Cake Grace</b><span class="ag-meta">西荻窪駅 徒歩3分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">紅茶、ケーキ、喫茶。西荻窪のケーキ喫茶名店。カフェ枠だがケーキ目的でも強い。</span></li>
-            <li><b>こけし屋 本館</b><span class="ag-meta">西荻窪駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシック洋菓子、フランス料理、喫茶。西荻窪の老舗。アテスウェイ方面の散歩に歴史ある選択肢を足せる。</span></li>
+            <li><b>☕ Tea&amp;Cake Grace</b><span class="ag-meta">西荻窪駅 徒歩3分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">紅茶、ケーキ、喫茶。西荻窪の紅茶とケーキの名喫茶。落ち着いた空間で本格ケーキをじっくり味わえる。</span></li>
+            <li><b>☕ こけし屋 本館</b><span class="ag-meta">西荻窪駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシック洋菓子、フランス料理、喫茶。西荻窪の老舗。アテスウェイ方面の散歩に歴史ある選択肢を足せる。</span></li>
             <li><b>アテスウェイ</b><span class="ag-meta">西荻窪駅/吉祥寺駅 徒歩15〜18分／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、ショコラ、フランス菓子。東京を代表するパティスリー。駅から歩くが行く価値あり。</span></li>
-            <li><b>Patisserie Yu Sasage</b><span class="ag-meta">千歳烏山駅 徒歩4分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。世田谷西側の実力派。繊細なケーキが強い。</span></li>
+            <li><b>Patisserie Yu Sasage</b><span class="ag-meta">千歳烏山駅 徒歩4分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。世田谷屈指の実力派。季節のフルーツやショコラを使った繊細な生菓子が評判。</span></li>
             <li><b>パティスリー ラ・ヴィエイユ・フランス 本店</b><span class="ag-meta">千歳烏山駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">クラシックフランス菓子、焼き菓子。京王線沿線の名店。Yu Sasageと合わせて西側候補に入れたい。</span></li>
             <li><b>アステリスク</b><span class="ag-meta">代々木上原駅 徒歩2分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、ショコラ、焼き菓子。代々木上原の代表的パティスリー。駅近で寄りやすい。</span></li>
-            <li><b>ビヤンネートル</b><span class="ag-meta">代々木上原駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節パフェ、焼き菓子、ケーキ。パフェ・焼き菓子文脈で強い。アステリスクと近い。</span></li>
+            <li><b>☕ ビヤンネートル</b><span class="ag-meta">代々木上原駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節パフェ、焼き菓子、ケーキ。毎月変わる芸術的なパフェと焼き菓子が大人気。代々木上原巡りの外せない名所。</span></li>
             <li><b>フキアージュ</b><span class="ag-meta">調布駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">チョコレート、焼き菓子、ケーキ。調布の注目ショコラ/パティスリー枠。甘味横断で拾いたい店。</span></li>
-            <li><b>菓子工房ヴェールの丘 八王子みなみ野本店</b><span class="ag-meta">八王子みなみ野駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。八王子・多摩南側の代表候補。カフェ併設で目的地にしやすい。</span></li>
+            <li><b>☕ 菓子工房ヴェールの丘 八王子みなみ野本店</b><span class="ag-meta">八王子みなみ野駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。八王子・多摩南側の代表候補。カフェ併設で目的地にしやすい。</span></li>
             <li><b>アトレ吉祥寺 スイーツ</b><span class="ag-meta">吉祥寺駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅直結スイーツ、手土産、カフェ。デパ地下ではないが吉祥寺駅直結の手土産ハブとして便利。</span></li>
             <li><b>東急百貨店 吉祥寺店 デパ地下スイーツ</b><span class="ag-meta">吉祥寺駅 徒歩5分前後／デパ地下・手土産・散歩向き</span><span class="ag-desc">吉祥寺手土産、和洋菓子、フードフロア。吉祥寺の百貨店スイーツ拠点。街パティスリー巡りと合わせやすい。</span></li>
             <li><b>京王百貨店 新宿店 デパ地下スイーツ</b><span class="ag-meta">新宿駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅直結手土産、洋菓子、和菓子。京王線・小田急線利用時に便利な新宿西口側のデパ地下。</span></li>
             <li><b>新宿高島屋 デパ地下スイーツ</b><span class="ag-meta">新宿駅/新宿三丁目駅 徒歩2〜5分／デパ地下・手土産・散歩向き</span><span class="ag-desc">洋菓子、和菓子、駅近手土産。新宿駅南口側のデパ地下ハブ。伊勢丹と比較して選びやすい。</span></li>
-            <li><b>HATTIFNATT 吉祥寺のおうち</b><span class="ag-meta">吉祥寺駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">絵本のような空間、ケーキ、カフェ。奇抜すぎないが体験性のある吉祥寺カフェ。</span></li>
-            <li><b>カフェ・ルミエール</b><span class="ag-meta">吉祥寺駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">焼き氷、カフェ、スイーツ。吉祥寺の体験型スイーツカフェ。カフェ側の西側候補として追加。</span></li>
-            <li><b>サロン・ド・テ・スリジェ</b><span class="ag-meta">国立駅 徒歩5分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">タルト、ケーキ、喫茶。国立散歩で組み込みやすいケーキ喫茶候補。</span></li>
-            <li><b>cotito ハナトオカシト</b><span class="ag-meta">西荻窪駅 徒歩10分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">花の焼き菓子、喫茶、ギフト。西荻窪の花と菓子の個性派。ケーキランキングでは漏れやすい。</span></li>
-            <li><b>武蔵野茶房 田無本店</b><span class="ag-meta">田無駅 徒歩1分前後／イートイン/サロン・手土産</span><span class="ag-desc">和スイーツ、喫茶、焼き菓子。西東京市側の甘味・喫茶候補。中央線以北も拾うために追加。</span></li>
-            <li><b>モナムール清風堂本店</b><span class="ag-meta">府中駅 徒歩3分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">クラシック洋菓子、喫茶、レストラン。府中の老舗洋菓子。駅近で休憩にも手土産にも使いやすい。</span></li>
-            <li><b>エミリーフローゲ 本店</b><span class="ag-meta">立川駅 徒歩2分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">ケーキ、焼き菓子、カフェ。立川駅近で使いやすい老舗カフェ・洋菓子候補。</span></li>
+            <li><b>☕ HATTIFNATT 吉祥寺のおうち</b><span class="ag-meta">吉祥寺駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">絵本のような空間、ケーキ、カフェ。奇抜すぎないが体験性のある吉祥寺カフェ。</span></li>
+            <li><b>☕ カフェ・ルミエール</b><span class="ag-meta">吉祥寺駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">焼き氷、カフェ、スイーツ。吉祥寺の体験型スイーツカフェ。カフェ側の西側候補として追加。</span></li>
+            <li><b>☕ サロン・ド・テ・スリジェ</b><span class="ag-meta">国立駅 徒歩5分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">タルト、ケーキ、喫茶。国立散歩で組み込みやすいケーキ喫茶候補。</span></li>
+            <li><b>☕ cotito ハナトオカシト</b><span class="ag-meta">西荻窪駅 徒歩10分前後／散歩向き・イートイン/サロン・手土産</span><span class="ag-desc">花の焼き菓子、喫茶、ギフト。西荻窪の花と菓子の個性派。ケーキランキングでは漏れやすい。</span></li>
+            <li><b>☕ 武蔵野茶房 田無本店</b><span class="ag-meta">田無駅 徒歩1分前後／イートイン/サロン・手土産</span><span class="ag-desc">和スイーツ、喫茶、焼き菓子。西東京市側の甘味・喫茶候補。中央線以北も拾うために追加。</span></li>
+            <li><b>☕ モナムール清風堂本店</b><span class="ag-meta">府中駅 徒歩3分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">クラシック洋菓子、喫茶、レストラン。府中の老舗洋菓子。駅近で休憩にも手土産にも使いやすい。</span></li>
+            <li><b>☕ エミリーフローゲ 本店</b><span class="ag-meta">立川駅 徒歩2分前後／イートイン/サロン・手土産・散歩向き</span><span class="ag-desc">ケーキ、焼き菓子、カフェ。立川駅近で使いやすい老舗カフェ・洋菓子候補。</span></li>
             <li><b>パティスリー イチリン</b><span class="ag-meta">国分寺駅 徒歩8分前後／手土産・散歩向き</span><span class="ag-desc">生ケーキ、焼き菓子、季節菓子。国分寺周辺の街パティスリー候補。中央線西側の穴埋めに。</span></li>
             <li><b>パティスリー アノー 狛江店</b><span class="ag-meta">狛江駅 徒歩3分前後／手土産・散歩向き</span><span class="ag-desc">生ケーキ、焼き菓子、アントルメ。小田急線西側の使いやすい人気店候補。</span></li>
             <li><b>MOKA CHOCOLATE &amp; Factory</b><span class="ag-meta">三鷹台駅/吉祥寺駅 徒歩15分前後／手土産・散歩向き</span><span class="ag-desc">チョコレート、焼き菓子。三鷹・吉祥寺南側のショコラ系候補。ケーキ以外の甘味として拾いたい。</span></li>
@@ -2904,27 +3304,27 @@
         <details class="ag-details">
           <summary>東京 北側の掲載店27件を見る</summary>
           <ul class="ag-list">
-            <li><b>クリオロ本店</b><span class="ag-meta">小竹向原駅 徒歩3分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">幻のチーズケーキ、チョコレート。買いやすさと知名度のバランスが良い。</span></li>
+            <li><b>☕ クリオロ本店</b><span class="ag-meta">小竹向原駅 徒歩3分／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">幻のチーズケーキ、チョコレート。買いやすさと知名度のバランスが良い。</span></li>
             <li><b>K.ViNCENT</b><span class="ag-meta">神楽坂駅 徒歩3分前後／名店・遠征級・手土産</span><span class="ag-desc">ショコラ、フランス菓子、焼き菓子。神楽坂の高評価ショコラ/パティスリー枠。営業確認をして行きたい名店。</span></li>
-            <li><b>アトリエコータ 神楽坂店</b><span class="ag-meta">神楽坂駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">カウンターデザート、パフェ、ケーキ。神楽坂のデザート体験系名店。ケーキ店とカフェの中間として重要。</span></li>
+            <li><b>☕ アトリエコータ 神楽坂店</b><span class="ag-meta">神楽坂駅 徒歩1分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">カウンターデザート、パフェ、ケーキ。神楽坂のデザート体験系名店。ケーキ店とカフェの中間として重要。</span></li>
             <li><b>トレカルム</b><span class="ag-meta">千石駅 徒歩2分前後／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、フランス菓子、焼き菓子。文京区北側の実力派。六義園・小石川方面と組みやすい。</span></li>
-            <li><b>パティスリー ヨシノリアサミ</b><span class="ag-meta">巣鴨駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ケーキ、焼き菓子、アイスクリーム。巣鴨の有名パティスリー。北側の初期候補として重要。</span></li>
-            <li><b>フレンチ パウンド ハウス 大和郷本店</b><span class="ag-meta">巣鴨駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ショートケーキ、紅茶、喫茶。ショートケーキ好きに強い老舗候補。巣鴨で合わせやすい。</span></li>
-            <li><b>マテリエル</b><span class="ag-meta">大山駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。板橋・東武沿線の百名店級。北側を語るなら必須候補。</span></li>
-            <li><b>COFFEE VALLEY</b><span class="ag-meta">池袋駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、3PEAKS。池袋のコーヒー名店。北側カフェの軸になる。</span></li>
-            <li><b>タカセ 池袋本店</b><span class="ag-meta">池袋駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシック洋菓子、パン、喫茶。池袋の老舗洋菓子・喫茶。名店感はクラシック寄りだが北側地図では外しにくい。</span></li>
-            <li><b>皇琲亭</b><span class="ag-meta">池袋駅 徒歩4分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">炭火焙煎珈琲、アンブル・ドゥ・レーヌ。池袋のクラシック喫茶。コーヒー体験として強い。</span></li>
-            <li><b>パティスリー ラヴィアンレーヴ</b><span class="ag-meta">梅島駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ショートケーキ、季節菓子、焼き菓子。足立区方面の人気パティスリー。カフェ併設。</span></li>
-            <li><b>TIES</b><span class="ag-meta">本郷三丁目駅 徒歩5分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">コーヒー、自家製ケーキ、喫茶。本郷のコーヒーとケーキの名店。北側カフェとして外しにくい。</span></li>
+            <li><b>☕ パティスリー ヨシノリアサミ</b><span class="ag-meta">巣鴨駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ケーキ、焼き菓子、アイスクリーム。巣鴨の有名パティスリー。北側の初期候補として重要。</span></li>
+            <li><b>☕ フレンチ パウンド ハウス 大和郷本店</b><span class="ag-meta">巣鴨駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ショートケーキ、紅茶、喫茶。日本有数のショートケーキの名店と称される老舗。巣鴨散策と合わせて訪れたい。</span></li>
+            <li><b>☕ マテリエル</b><span class="ag-meta">大山駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、カフェ。板橋・東武沿線の百名店級。北側を語るなら必須候補。</span></li>
+            <li><b>☕ COFFEE VALLEY</b><span class="ag-meta">池袋駅 徒歩4分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">スペシャルティコーヒー、3PEAKS。池袋のコーヒー名店。北側カフェの軸になる。</span></li>
+            <li><b>☕ タカセ 池袋本店</b><span class="ag-meta">池袋駅 徒歩2分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">クラシック洋菓子、パン、喫茶。池袋の老舗洋菓子・喫茶。名店感はクラシック寄りだが北側地図では外しにくい。</span></li>
+            <li><b>☕ 皇琲亭</b><span class="ag-meta">池袋駅 徒歩4分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">炭火焙煎珈琲、アンブル・ドゥ・レーヌ。池袋の喧騒を忘れさせるクラシック名喫茶。炭火焙煎珈琲と琥珀の女王が絶品。</span></li>
+            <li><b>☕ パティスリー ラヴィアンレーヴ</b><span class="ag-meta">梅島駅 徒歩5分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">ショートケーキ、季節菓子、焼き菓子。足立区方面の人気パティスリー。カフェ併設。</span></li>
+            <li><b>☕ TIES</b><span class="ag-meta">本郷三丁目駅 徒歩5分前後／名店・遠征級・イートイン/サロン</span><span class="ag-desc">コーヒー、自家製ケーキ、喫茶。本郷のコーヒーとケーキの名店。北側カフェとして外しにくい。</span></li>
             <li><b>エーグルドゥース</b><span class="ag-meta">目白駅 徒歩8〜10分／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、焼き菓子、ガトー。クラシックな強さ。手土産にも遠征にも。</span></li>
             <li><b>アルカション 練馬店</b><span class="ag-meta">練馬駅 徒歩5分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、焼き菓子、コンフィズリー。練馬方面を代表する候補。保谷本店とあわせて知られる名店。</span></li>
             <li><b>パティスリー キャロリーヌ</b><span class="ag-meta">練馬春日町駅 徒歩5分前後／名店・遠征級・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、季節菓子。練馬春日町の有名パティスリー。練馬側の初期候補として重要。</span></li>
-            <li><b>パティスリー レセンシエル</b><span class="ag-meta">茗荷谷駅 徒歩6分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、季節ケーキ、焼き菓子。文京区の良質パティスリー。東側/北側の穴埋めに強い。</span></li>
+            <li><b>パティスリー レセンシエル</b><span class="ag-meta">茗荷谷駅 徒歩6分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、季節ケーキ、焼き菓子。スパイスやハーブを巧みに操る文京区の実力店。大人を魅了する個性派スイーツ。</span></li>
             <li><b>西武池袋本店 デパ地下スイーツ</b><span class="ag-meta">池袋駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">池袋駅直結スイーツ、和洋菓子、ギフト。池袋東口側の大きなデパ地下ハブ。北側の手土産拠点として重要。</span></li>
             <li><b>東武百貨店 池袋店 デパ地下スイーツ</b><span class="ag-meta">池袋駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">池袋西口スイーツ、和洋菓子、手土産。池袋西口側のデパ地下ハブ。西武池袋と合わせて比較しやすい。</span></li>
-            <li><b>SLOW JET COFFEE</b><span class="ag-meta">牛田駅/京成関屋駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">焙煎コーヒー、広めカフェ。北千住・千住周辺で休みやすいカフェ候補。</span></li>
-            <li><b>Cafe SOROR</b><span class="ag-meta">新大塚駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">季節のケーキ、ランチ、カフェ。新大塚の人気カフェ。ケーキ目的の北側候補として追加。</span></li>
-            <li><b>ぽんでCOFFEE</b><span class="ag-meta">池袋駅 徒歩5分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">ポンデケージョ、コーヒー、カフェ。池袋で軽く休める個性派カフェ。COFFEE VALLEYと合わせて候補に。</span></li>
+            <li><b>☕ SLOW JET COFFEE</b><span class="ag-meta">牛田駅/京成関屋駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">焙煎コーヒー、広めカフェ。北千住・千住周辺で休みやすいカフェ候補。</span></li>
+            <li><b>☕ Cafe SOROR</b><span class="ag-meta">新大塚駅 徒歩4分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">季節のケーキ、ランチ、カフェ。新大塚の人気カフェ。ケーキ目的の北側候補として追加。</span></li>
+            <li><b>☕ ぽんでCOFFEE</b><span class="ag-meta">池袋駅 徒歩5分前後／イートイン/サロン・散歩向き</span><span class="ag-desc">ポンデケージョ、コーヒー、カフェ。池袋で軽く休める個性派カフェ。COFFEE VALLEYと合わせて候補に。</span></li>
             <li><b>パティスリー・ラ・ノブティック</b><span class="ag-meta">ときわ台駅/中板橋駅 徒歩6分前後／手土産・散歩向き</span><span class="ag-desc">生ケーキ、焼き菓子。板橋・東武沿線ランキングで拾いたい街の実力派候補。</span></li>
             <li><b>パティスリー アブルーム</b><span class="ag-meta">石神井公園駅 徒歩2分前後／手土産・散歩向き</span><span class="ag-desc">ショートケーキ、季節菓子、焼き菓子。石神井公園駅西口すぐ。石神井公園の散歩と手土産を一度に済ませられる、練馬側では貴重な個人パティスリー。</span></li>
             <li><b>西洋菓子 おだふじ 大泉学園店</b><span class="ag-meta">大泉学園駅 徒歩15分前後／手土産・散歩向き</span><span class="ag-desc">大泉クリーム、ケーキ、焼き菓子。大泉学園の人気店。行列・売り切れも含めて北西側の代表候補。</span></li>
@@ -2941,17 +3341,17 @@
           <ul class="ag-list">
             <li><b>パティスリー パクタージュ</b><span class="ag-meta">センター北駅 徒歩4分前後／名店・遠征級・手土産</span><span class="ag-desc">フランス菓子、タルト、焼き菓子。港北ニュータウン方面の実力派。</span></li>
             <li><b>ベルグの4月 本店</b><span class="ag-meta">たまプラーザ駅 徒歩7分前後／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">季節のプティガトー、マロンパイ、ガトーピレネー、焼き菓子。1988年創業、たまプラーザを代表する老舗パティスリー。美しが丘公園の前にあり、田園都市線沿線の手土産の定番。新百合ヶ丘・港北ニュータウン方面の名店と合わせて回りやすい。</span></li>
-            <li><b>cafe vivement dimanche</b><span class="ag-meta">鎌倉駅 徒歩3分前後／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、オムライス、鎌倉カフェ。鎌倉カフェ文化の代表格。散歩目的地として強い。</span></li>
+            <li><b>☕ cafe vivement dimanche</b><span class="ag-meta">鎌倉駅 徒歩3分前後／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、オムライス、鎌倉カフェ。鎌倉カフェカルチャーを牽引する名店。散策のメイン目的地にしたい心地よさ。</span></li>
             <li><b>Patisserie Etienne</b><span class="ag-meta">新百合ヶ丘駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、季節菓子、焼き菓子。新百合ヶ丘でリリエンベルグと合わせて考えたい。</span></li>
             <li><b>リリエンベルグ</b><span class="ag-meta">新百合ヶ丘駅 徒歩15分前後／名店・遠征級・手土産</span><span class="ag-desc">ザッハトルテ、季節菓子、焼き菓子。神奈川を代表する名店。建物の雰囲気も良い。</span></li>
-            <li><b>湘南クリエイティブ・ガトー葦 平塚西口本店</b><span class="ag-meta">平塚駅 西口 徒歩3分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">フランス菓子全般、生ケーキ、焼き菓子。湘南に10店以上を展開する老舗の本店。カフェ併設でイートイン可。神奈川西側・湘南方面の手土産拠点。</span></li>
-            <li><b>SWEETS garden YUJI AJIKI</b><span class="ag-meta">北山田駅 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、アントルメ。横浜北部の超有名店。駅近なのも強い。</span></li>
+            <li><b>☕ 湘南クリエイティブ・ガトー葦 平塚西口本店</b><span class="ag-meta">平塚駅 徒歩西口 徒歩3分前後／名店・遠征級・手土産・イートイン/サロン</span><span class="ag-desc">フランス菓子全般、生ケーキ、焼き菓子。湘南に10店以上を展開する老舗の本店。カフェ併設でイートイン可。神奈川西側・湘南方面の手土産拠点。</span></li>
+            <li><b>SWEETS garden YUJI AJIKI</b><span class="ag-meta">北山田駅 徒歩1分／名店・遠征級・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、アントルメ。横浜北部を代表する超人気パティスリー。駅徒歩1分で立ち寄りやすいのも魅力。</span></li>
             <li><b>NEWoMan横浜 スイーツ</b><span class="ag-meta">横浜駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">駅直結スイーツ、カフェ、ギフト。百貨店ではないが、横浜駅の新しめスイーツ・カフェ拠点として追加。</span></li>
             <li><b>そごう横浜店 デパ地下スイーツ</b><span class="ag-meta">横浜駅 徒歩3分前後／デパ地下・手土産・散歩向き</span><span class="ag-desc">横浜東口スイーツ、ギフト、食品売場。横浜東口側のデパ地下ハブ。横浜高島屋と比較して選びやすい。</span></li>
             <li><b>横浜高島屋 デパ地下スイーツ</b><span class="ag-meta">横浜駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">横浜駅直結スイーツ、和洋菓子、手土産。神奈川最大級のデパ地下スイーツ拠点。横浜駅利用ならまず確認したい。</span></li>
-            <li><b>ミルクホール</b><span class="ag-meta">鎌倉駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">レトロ喫茶、プリン、軽食。鎌倉の古い喫茶空間を楽しむ候補。</span></li>
-            <li><b>UNDER BLUFF COFFEE</b><span class="ag-meta">元町・中華街駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、焼き菓子。山手・元町散歩に合うコーヒー店。</span></li>
-            <li><b>パティスリー ラ・マーレ・ド・チャヤ 葉山本店</b><span class="ag-meta">逗子・葉山駅 バス/車推奨／手土産・イートイン/サロン・散歩向き</span><span class="ag-desc">フレッシュケーキ、焼き菓子、葉山土産。葉山散歩・ドライブと合わせる老舗候補。</span></li>
+            <li><b>☕ ミルクホール</b><span class="ag-meta">鎌倉駅 徒歩5分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">レトロ喫茶、プリン、軽食。鎌倉の古い喫茶空間を楽しむ候補。</span></li>
+            <li><b>☕ UNDER BLUFF COFFEE</b><span class="ag-meta">元町・中華街駅 徒歩8分前後／散歩向き・イートイン/サロン</span><span class="ag-desc">コーヒー、焼き菓子。山手・元町散歩に合うコーヒー店。</span></li>
+            <li><b>☕ パティスリー ラ・マーレ・ド・チャヤ 葉山本店</b><span class="ag-meta">逗子・葉山駅 徒歩バス/車推奨／手土産・イートイン/サロン・散歩向き</span><span class="ag-desc">フレッシュケーキ、焼き菓子、葉山土産。葉山散歩・ドライブと合わせる老舗候補。</span></li>
             <li><b>Pâtisserie Kouglapin</b><span class="ag-meta">鎌倉駅 徒歩3分／散歩向き・手土産</span><span class="ag-desc">クグロフ、ケーキ、焼き菓子。鎌倉散歩と相性の良い駅近パティスリー。</span></li>
             <li><b>CALVA</b><span class="ag-meta">大船駅 徒歩3分／手土産・散歩向き</span><span class="ag-desc">ケーキ、ショコラ、パン。大船の人気店。パンとケーキをまとめて買える。</span></li>
           </ul>
@@ -2964,11 +3364,11 @@
           <ul class="ag-list">
             <li><b>アングランパ</b><span class="ag-meta">さいたま新都心駅 徒歩7分前後／名店・遠征級・手土産</span><span class="ag-desc">ミルフィーユ、フランス菓子。さいたま新都心の有名パティスリー。百名店常連級。</span></li>
             <li><b>アカシエ 浦和店</b><span class="ag-meta">浦和駅 徒歩15分前後／名店・遠征級・手土産</span><span class="ag-desc">アントワネット、フランス菓子。埼玉を代表する名店。遠征価値あり。</span></li>
-            <li><b>菓子工房オークウッド</b><span class="ag-meta">春日部駅 徒歩20分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節ケーキ、焼き菓子、カフェ。埼玉東部の有名店。車でも行きやすい。</span></li>
+            <li><b>☕ 菓子工房オークウッド</b><span class="ag-meta">春日部駅 徒歩20分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節ケーキ、焼き菓子、カフェ。埼玉東部の有名店。車でも行きやすい。</span></li>
             <li><b>シャンドワゾー 本店</b><span class="ag-meta">川口駅 徒歩6分前後／名店・遠征級・手土産</span><span class="ag-desc">ショコラ、フランス菓子、ケーキ。川口の名店。ショコラティエとしても有名。</span></li>
             <li><b>アルカイク</b><span class="ag-meta">東川口駅 徒歩10分前後／名店・遠征級・手土産</span><span class="ag-desc">ミルフィーユ、タルト、モンブラン、焼き菓子、クロワッサン。東川口のクラシックなフランス菓子専門店。食べログ スイーツ百名店に繰り返し選出されている埼玉の遠征級。昼に一度閉まる二部制で水・木定休のため、訪問前に営業時間を確認したい。公式サイト未確認のため食べログを主リンクに。</span></li>
             <li><b>Patisserie APLANOS</b><span class="ag-meta">武蔵浦和駅 徒歩8分前後／名店・遠征級・手土産</span><span class="ag-desc">生ケーキ、焼き菓子、季節菓子。埼玉南部で外しにくい実力派。</span></li>
-            <li><b>シマノコーヒー大正館</b><span class="ag-meta">本川越駅 徒歩5分前後／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">自家焙煎コーヒー（サイフォン抽出）、トースト。大正浪漫夢通りの純喫茶。川越の街歩きに組み込みやすく、埼玉側で数少ないイートイン目的地。不定休のため訪問前確認推奨。</span></li>
+            <li><b>☕ シマノコーヒー大正館</b><span class="ag-meta">本川越駅 徒歩5分前後／名店・遠征級・散歩向き・イートイン/サロン</span><span class="ag-desc">自家焙煎コーヒー（サイフォン抽出）、トースト。大正浪漫夢通りの純喫茶。川越の街歩きに組み込みやすく、埼玉側で数少ないイートイン目的地。不定休のため訪問前確認推奨。</span></li>
             <li><b>伊勢丹浦和店 デパ地下スイーツ</b><span class="ag-meta">浦和駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">浦和駅前スイーツ、和洋菓子、手土産。埼玉南部の百貨店スイーツ拠点。浦和駅前で使いやすい。</span></li>
             <li><b>そごう大宮店 デパ地下スイーツ</b><span class="ag-meta">大宮駅 徒歩3分前後／デパ地下・手土産・散歩向き</span><span class="ag-desc">大宮駅前スイーツ、ギフト、食品売場。大宮駅西口側の手土産ハブ。新幹線利用時にも使いやすい。</span></li>
             <li><b>パティスリー ポルトボヌール</b><span class="ag-meta">与野駅 徒歩7分前後／手土産</span><span class="ag-desc">季節ケーキ、焼き菓子。さいたま市周辺で候補に入る良店。</span></li>
@@ -2985,7 +3385,7 @@
             <li><b>レタンプリュス 本店</b><span class="ag-meta">流山おおたかの森駅/流山セントラルパーク駅 徒歩12分前後／名店・遠征級・手土産</span><span class="ag-desc">モンブラン、カンテサンス、ガトーマロン、焼き菓子。流山おおたかの森の名店で、食べログ スイーツ百名店に複数回選出。千葉北西部では遠征先の筆頭候補。年始を除き無休で、柏高島屋にも売場があるため手土産の受け皿としても使いやすい。</span></li>
             <li><b>そごう千葉店 デパ地下スイーツ</b><span class="ag-meta">千葉駅 徒歩3分前後／デパ地下・手土産・散歩向き</span><span class="ag-desc">千葉駅前スイーツ、和洋菓子、手土産。千葉駅周辺のデパ地下スイーツ拠点。県内手土産の確認に便利。</span></li>
             <li><b>柏高島屋ステーションモール デパ地下スイーツ</b><span class="ag-meta">柏駅 徒歩1分／デパ地下・手土産・散歩向き</span><span class="ag-desc">柏駅直結スイーツ、手土産、食品売場。千葉北西部の駅直結スイーツ拠点。柏方面を補完するハブ。</span></li>
-            <li><b>パティスリー SATSUKI</b><span class="ag-meta">海浜幕張駅 徒歩5分前後／イートイン/サロン・手土産</span><span class="ag-desc">スーパーメロンショートケーキ。ホテルニューオータニ幕張内。ホテルケーキ枠。</span></li>
+            <li><b>☕ パティスリー SATSUKI</b><span class="ag-meta">海浜幕張駅 徒歩5分前後／イートイン/サロン・手土産</span><span class="ag-desc">スーパーメロンショートケーキ。ホテルニューオータニ幕張内。ホテルケーキ枠。</span></li>
             <li><b>Grandir</b><span class="ag-meta">新松戸駅 徒歩8分前後／手土産</span><span class="ag-desc">季節ケーキ、焼き菓子。松戸方面で押さえたい街の実力派候補。</span></li>
             <li><b>パティスリー ル・ラピュタ</b><span class="ag-meta">津田沼駅 徒歩10分前後／手土産</span><span class="ag-desc">生ケーキ、焼き菓子。津田沼周辺で候補になるパティスリー。</span></li>
           </ul>
@@ -2997,19 +3397,34 @@
           <summary>北関東の掲載店7件を見る</summary>
           <ul class="ag-list">
             <li><b>ラ・コート・ダジュール 本店</b><span class="ag-meta">つくば駅 徒歩8分前後／名店・遠征級・手土産</span><span class="ag-desc">手織りモンブラン、パリジャンモンブラン、生ケーキ、焼き菓子。1991年創業、つくばを代表するフランス菓子店。つくばエクスプレスの終点から歩ける距離にあり、北関東では数少ない駅徒歩圏の遠征先。市内に複数店舗があるので本店の場所を確認してから向かいたい。</span></li>
-            <li><b>PATISSERIE FLAGS</b><span class="ag-meta">宇都宮駅 東口から車10分前後／名店・遠征級・手土産</span><span class="ag-desc">レアチーズ、ガトーショコラ、パナシェ。1946年創業の宇都宮の老舗。焼き菓子ギフトとオンラインショップが充実し手土産向き。駅からは車移動向き。</span></li>
-            <li><b>L'atelier it。</b><span class="ag-meta">高崎駅 東口 徒歩4分前後／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">造形的なプチガトー、季節のケーキ、焼き菓子。高崎駅東口すぐ、栄町の路地裏にあるパティスリー。北関東では珍しい駅近の目的地型。公式サイト未確認のため食べログを暫定リンク。</span></li>
-            <li><b>シュール洋菓子店</b><span class="ag-meta">水戸駅 車・バス推奨／名店・遠征級・手土産</span><span class="ag-desc">アーモンドケーキ、アップルパイ、マドレーヌ。50年以上続く水戸の名店。名物アーモンドケーキは予約必至の手土産定番。駅からは車・バス向き。</span></li>
-            <li><b>SHIROIYA the PÂTISSERIE</b><span class="ag-meta">中央前橋駅/前橋駅 中央前橋駅 徒歩6分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節のタルト、生ショコラ、焼き菓子。藤本壮介設計の白井屋ホテル併設。デザインホテルと前橋の街歩きに組み込める名店。</span></li>
-            <li><b>高月堂</b><span class="ag-meta">土浦駅 西口 徒歩1〜2分／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">特製モンブラン、栗菓子、和洋菓子。1954年創業、土浦駅前の老舗。名物モンブランは手土産にも散歩途中にも寄りやすい。</span></li>
+            <li><b>PATISSERIE FLAGS</b><span class="ag-meta">宇都宮駅 徒歩東口から車10分前後／名店・遠征級・手土産</span><span class="ag-desc">レアチーズ、ガトーショコラ、パナシェ。1946年創業の宇都宮の老舗。焼き菓子ギフトとオンラインショップが充実し手土産向き。駅からは車移動向き。</span></li>
+            <li><b>L'atelier it。</b><span class="ag-meta">高崎駅 徒歩東口 徒歩4分前後／名店・遠征級・散歩向き・手土産</span><span class="ag-desc">造形的なプチガトー、季節のケーキ、焼き菓子。高崎駅東口すぐ、栄町の路地裏にあるパティスリー。北関東では珍しい駅近の目的地型。公式サイト未確認のため食べログを暫定リンク。</span></li>
+            <li><b>シュール洋菓子店</b><span class="ag-meta">水戸駅 徒歩車・バス推奨／名店・遠征級・手土産</span><span class="ag-desc">アーモンドケーキ、アップルパイ、マドレーヌ。50年以上続く水戸の名店。名物アーモンドケーキは予約必至の手土産定番。駅からは車・バス向き。</span></li>
+            <li><b>☕ SHIROIYA the PÂTISSERIE</b><span class="ag-meta">中央前橋駅/前橋駅 徒歩中央前橋駅 徒歩6分前後／名店・遠征級・イートイン/サロン・手土産</span><span class="ag-desc">季節のタルト、生ショコラ、焼き菓子。藤本壮介設計の白井屋ホテル併設。デザインホテルと前橋の街歩きに組み込める名店。</span></li>
+            <li><b>高月堂</b><span class="ag-meta">土浦駅 徒歩西口 徒歩1〜2分／名店・遠征級・手土産・散歩向き</span><span class="ag-desc">特製モンブラン、栗菓子、和洋菓子。1954年創業、土浦駅前の老舗。名物モンブランは手土産にも散歩途中にも寄りやすい。</span></li>
             <li><b>コボリ洋菓子店</b><span class="ag-meta">東武宇都宮駅/南宇都宮駅 徒歩12分前後／名店・遠征級・手土産</span><span class="ag-desc">レアチーズタルト、生デコレーション、焼き菓子。1969年創業の宇都宮の老舗。売切続出のチーズタルト。ギフト箱対応で手土産向き。</span></li>
           </ul>
         </details>
       </section>
 
-      <footer class="panel-footer">
+        <!-- 共通_コンテンツ下部 手動広告ユニット -->
+  <div class="ad-unit-common" style="margin: 32px auto 20px; max-width: 728px; text-align: center;">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2515880566682877"
+         data-ad-slot="5783930161"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+<footer class="panel-footer">
         <p data-i18n="footerNote">駅徒歩は実用目安です。営業時間・定休日・売り切れ・予約可否は訪問前に公式または店舗SNSで確認してください。「行った」の記録はこの端末のブラウザにのみ保存されます。</p>
         <nav class="panel-footer-links" aria-label="サイト情報">
+          <a href="./area/">エリア別ガイド</a>
+          <a href="./genre/">ジャンル別特集ガイド</a>
           <a href="./privacy.html" data-i18n="footerLinkPrivacy">プライバシーポリシー</a>
           <a href="./contact.html" data-i18n="footerLinkContact">お問い合わせ</a>
           <a href="./about.html" data-i18n="footerLinkAbout">運営者情報</a>
@@ -3019,6 +3434,15 @@
       </div><!-- /.sheet-scroll-body -->
     </aside>
 
+    <!-- スマホ用フローティング「地図で見る」ボタン -->
+    <div class="floating-map-btn-wrap" id="floatingMapWrap">
+      <button class="floating-view-btn" id="openMapBtn" type="button">
+        <span class="btn-icon">🗺️</span>
+        <span data-i18n="btnViewMap">地図で見る</span>
+        <span class="btn-count" id="mapBtnCount">198件</span>
+      </button>
+    </div>
+
     <main>
       <div id="map" role="application" aria-label="関東有名ケーキ店・カフェマップ"></div>
       <div class="legend" aria-label="地図アイコン凡例">
@@ -3027,6 +3451,14 @@
         <span class="legend-item"><span class="legend-icon depachika">🎁</span><span data-i18n="typeDepachika">デパ地下</span></span>
       </div>
       <div class="map-note" data-i18n="mapNote">駅徒歩は実用目安です。営業時間・定休日・売り切れ・予約可否は訪問前に公式または店舗SNSで確認してください。</div>
+
+      <!-- 地図画面用フローティング「リストに戻る」ボタン -->
+      <div class="floating-map-btn-wrap map-overlay-btn" id="floatingListWrap">
+        <button class="floating-view-btn back-list" id="closeMapBtn" type="button">
+          <span class="btn-icon">📋</span>
+          <span data-i18n="btnViewList">リスト一覧に戻る</span>
+        </button>
+      </div>
     </main>
   </div>
 
@@ -3103,6 +3535,10 @@
           noteEl.hidden = true;
         }
       }
+      const inboundBanner = document.getElementById("inboundWelcomeBanner");
+      if (inboundBanner) {
+        inboundBanner.hidden = (LOCALE === "ja");
+      }
       const dayArr = t("days");
       if (Array.isArray(dayArr)) {
         document.querySelectorAll("#dayChips [data-day]").forEach(el => {
@@ -3142,7 +3578,7 @@
         type: ["top", "gift", "salon"],
         signature: "KUMO、ホテルメイドのケーキ",
         mustEat: "KUMO（季節ごとに中身が変わる雲モチーフのシグネチャーケーキ）",
-        note: "日本橋でホテルメイドの華やかさを狙うなら強い。",
+        note: "日本橋でホテルメイドの優雅で華やかなケーキに出会える贅沢な一軒。",
         url: "https://www.mandarinoriental.com/ja/tokyo/nihonbashi/dine/the-mandarin-oriental-gourmet-shop",
         tabelogUrl: "https://tabelog.com/tokyo/A1302/A130202/13022977/",
       },
@@ -3199,7 +3635,7 @@
         type: ["top", "salon", "gift"],
         signature: "生ケーキ、カウンターデザート",
         mustEat: "ジャン・ピエール（艶やかなショコラグラサージュにピスタチオのクレムブリュレ）、ピュイ・ダムール",
-        note: "買うだけでなく、その場で食べる体験込みで強い。",
+        note: "出来立ての感動を味わえるサロン併設。特別なデセール体験が魅力。",
         url: "https://www.grand-patissier.info/ToshiYoroizuka/",
         tabelogUrl: "https://tabelog.com/tokyo/A1302/A130202/13202758/",
       },
@@ -3234,7 +3670,7 @@
         walk: "徒歩4〜6分",
         type: ["top", "walk", "gift"],
         signature: "華やかなフランス菓子、ショコラ",
-        note: "清澄白河散歩と相性抜群。見た目も手土産感も強い。",
+        note: "清澄白河散歩と相性抜群。洗練されたビジュアルでギフトにも喜ばれる一軒。",
         url: "https://envedette.jp/",
         tabelogUrl: "https://tabelog.com/tokyo/A1313/A131303/13201342/",
       },
@@ -3291,7 +3727,7 @@
         type: ["top", "gift"],
         signature: "モンブラン、ショコラ、ムース",
         mustEat: "上野の山モンブラン（栗の深いコクと繊細なメレンゲの伝説的モンブラン）、ドームショコラ",
-        note: "東側の名店感が強い。日暮里・谷根千散歩にも。",
+        note: "下町エリア屈指の実力派。日暮里・谷根千散歩の立ち寄りにも最適。",
         url: "https://www.inamura.jp/",
         tabelogUrl: "https://tabelog.com/tokyo/A1311/A131105/13047298/",
         image: {
@@ -3467,7 +3903,7 @@
         type: ["top", "gift"],
         signature: "生ケーキ、焼き菓子、アントルメ",
         mustEat: "安食ロール（生地・極上クリーム・巻きのバランスが完璧な伝説のロールケーキ）、ミルクレープ、季節のモンブラン",
-        note: "横浜北部の超有名店。駅近なのも強い。",
+        note: "横浜北部を代表する超人気パティスリー。駅徒歩1分で立ち寄りやすいのも魅力。",
         url: "https://sweets-garden-yuji-ajiki.com/",
         tabelogUrl: "https://tabelog.com/kanagawa/A1401/A140203/14035784/",
       },
@@ -3712,7 +4148,7 @@
         walk: "徒歩10〜12分",
         type: ["walk", "salon"],
         signature: "白玉、あんみつ、わらび餅、かき氷",
-        note: "両国・北斎美術館散歩の甘味休憩に強い。",
+        note: "両国・北斎美術館散歩の甘味休憩にぴったり。落ち着く和カフェ。",
         url: "https://tabelog.com/tokyo/A1312/A131201/13009563/"
       },
       {
@@ -3940,7 +4376,7 @@
         walk: "徒歩3分前後",
         type: ["top", "salon", "gift"],
         signature: "イスパハン、マカロン、ケーキ",
-        note: "華やかさと手土産力の強い世界的パティスリー。",
+        note: "世界中を魅了する独創性と華やかさ。極上のギフトやご褒美スイーツに。",
         url: "https://www.pierreherme.co.jp/boutique/aoyama/",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130602/13014316/",
       },
@@ -3985,7 +4421,7 @@
         walk: "徒歩5分前後",
         type: ["top", "salon", "gift"],
         signature: "チーズケーキ、季節ケーキ、パフェ",
-        note: "銀座の老舗洋菓子。喫茶・レストラン利用も強い。",
+        note: "銀座を代表する老舗洋菓子。優雅なサロン喫茶やパフェも格別の味わい。",
         url: "https://parlour.shiseido.co.jp/",
         tabelogUrl: "https://tabelog.com/tokyo/A1301/A130103/13007802/",
       },
@@ -4030,7 +4466,7 @@
         walk: "徒歩4分前後",
         type: ["top", "gift"],
         signature: "フランス菓子、ショコラ、焼き菓子",
-        note: "世田谷西側の実力派。繊細なケーキが強い。",
+        note: "世田谷屈指の実力派。季節のフルーツやショコラを使った繊細な生菓子が評判。",
         url: "https://www.yusasage.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1318/A131809/13155662/",
       },
@@ -4224,7 +4660,7 @@
         walk: "徒歩5分前後",
         type: ["top", "salon", "walk"],
         signature: "クラシック建築カフェ、ランチ、デザート",
-        note: "三菱一号館美術館隣。建築込みで雰囲気が強い。",
+        note: "三菱一号館美術館に隣接。重厚な歴史建築のクラシカルな空間美に浸れる名喫茶。",
         url: "https://mimt.jp/cafe1894/",
         tabelogUrl: "https://tabelog.com/tokyo/A1302/A130201/13096426/",
       },
@@ -4314,7 +4750,7 @@
         walk: "徒歩3分前後",
         type: ["top", "walk", "salon"],
         signature: "コーヒー、オムライス、鎌倉カフェ",
-        note: "鎌倉カフェ文化の代表格。散歩目的地として強い。",
+        note: "鎌倉カフェカルチャーを牽引する名店。散策のメイン目的地にしたい心地よさ。",
         url: "https://www.instagram.com/cvdimanche/",
         tabelogUrl: "https://tabelog.com/kanagawa/A1404/A140402/14002141/",
       },
@@ -4436,7 +4872,7 @@
         type: ["top", "salon", "gift"],
         signature: "季節パフェ、焼き菓子、ケーキ",
         mustEat: "月替わりの季節パフェ（二度と同じ組み合わせを作らない一期一会のイートイン限定パフェ）",
-        note: "パフェ・焼き菓子文脈で強い。アステリスクと近い。",
+        note: "毎月変わる芸術的なパフェと焼き菓子が大人気。代々木上原巡りの外せない名所。",
         url: "https://bien-etre-patisserie.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1318/A131811/13113676/",
       },
@@ -4571,7 +5007,7 @@
         walk: "徒歩6分前後",
         type: ["top", "gift"],
         signature: "フランス菓子、季節ケーキ、焼き菓子",
-        note: "文京区の良質パティスリー。東側/北側の穴埋めに強い。",
+        note: "スパイスやハーブを巧みに操る文京区の実力店。大人を魅了する個性派スイーツ。",
         url: "https://lessentiel.tokyo/",
         tabelogUrl: "https://tabelog.com/tokyo/A1323/A132302/13174296/",
       },
@@ -4601,7 +5037,7 @@
         walk: "徒歩5分前後",
         type: ["top", "salon", "gift"],
         signature: "ショートケーキ、紅茶、喫茶",
-        note: "ショートケーキ好きに強い老舗候補。巣鴨で合わせやすい。",
+        note: "日本有数のショートケーキの名店と称される老舗。巣鴨散策と合わせて訪れたい。",
         url: "https://www.frenchpoundhouse.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1323/A132301/13003828/",
       },
@@ -4732,7 +5168,7 @@
         walk: "徒歩4分前後",
         type: ["top", "salon"],
         signature: "炭火焙煎珈琲、アンブル・ドゥ・レーヌ",
-        note: "池袋のクラシック喫茶。コーヒー体験として強い。",
+        note: "池袋の喧騒を忘れさせるクラシック名喫茶。炭火焙煎珈琲と琥珀の女王が絶品。",
         url: "https://www.google.com/search?q=%E7%9A%87%E7%90%B2%E4%BA%AD%20%E6%B1%A0%E8%A2%8B%E9%A7%85"
       },
       {
@@ -4910,7 +5346,7 @@
         walk: "徒歩3分前後",
         type: ["top", "salon"],
         signature: "紅茶、ケーキ、喫茶",
-        note: "西荻窪のケーキ喫茶名店。カフェ枠だがケーキ目的でも強い。",
+        note: "西荻窪の紅茶とケーキの名喫茶。落ち着いた空間で本格ケーキをじっくり味わえる。",
         url: "https://tabelog.com/tokyo/A1319/A131907/13006640/"
       },
       {
@@ -5100,7 +5536,7 @@
         walk: "徒歩5分前後",
         type: ["top", "salon", "gift"],
         signature: "ケーキ、焼き菓子、予約制パフェ",
-        note: "武蔵小山の隠れ家的パティスリー。イートインとパフェ文脈でも強い。",
+        note: "地下サロンで味わう贅沢な月替わりパフェや生ケーキが評判の隠れ家パティスリー。",
         url: "https://deboncoeur.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1317/A131710/13032289/",
       },
@@ -5162,7 +5598,7 @@
         type: ["top", "gift", "salon"],
         signature: "ミニャルディーズ、焼き菓子、ケーキ",
         mustEat: "ミニャルディーズ（一粒に美味しさを凝縮した手のひらサイズの宝石菓子各種）",
-        note: "小さな菓子のコース感がある南青山の個性派。手土産にも強い。",
+        note: "宝石のように美しい一口菓子「ミニャルディーズ」が並ぶ南青山の名店。特別な手土産に。",
         url: "https://www.ungrain.tokyo/",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130602/13189012/",
       },
@@ -5222,7 +5658,7 @@
         walk: "徒歩2分前後",
         type: ["top", "salon", "gift"],
         signature: "自家焙煎コーヒー、ケーキ",
-        note: "中目黒のコーヒー名店。ケーキ巡りの休憩地点としても強い。",
+        note: "中目黒の自家焙煎珈琲の名店。上質な一杯とともにケーキ巡りの余韻に浸れる。",
         url: "https://cafe-facon.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1317/A131701/13056736/",
       },
@@ -5625,7 +6061,7 @@
         walk: "徒歩1分",
         type: ["depachika", "gift", "walk"],
         signature: "駅近スイーツ、ケーキ、焼き菓子、東京土産",
-        note: "東京駅直結のデパ地下ハブ。新幹線前の手土産探しに強い。",
+        note: "東京駅直結のデパ地下ハブ。新幹線に乗る前のこだわり手土産探しに最適。",
         url: "https://www.daimaru.co.jp/tokyo/"
       },
       {
@@ -5743,7 +6179,7 @@
         walk: "徒歩1分",
         type: ["depachika", "gift", "walk"],
         signature: "渋谷駅直結スイーツ、惣菜、手土産",
-        note: "渋谷のデパ地下・駅近スイーツ拠点。乗り換え前の手土産に強い。",
+        note: "渋谷駅直結のデパ地下スイーツ拠点。お出かけや乗り換え時の手土産調達に重宝。",
         url: "https://www.tokyu-dept.co.jp/shibuya_foodshow/"
       },
       {
@@ -5998,7 +6434,7 @@
         walk: "徒歩2分前後",
         type: ["top", "gift", "walk"],
         signature: "フルーツタルト",
-        note: "フルーツタルト専門店の代表格。手土産力・目的地性ともに強い。後楽園散歩に組み込みやすい。",
+        note: "旬のフルーツを贅沢に使ったタルトが人気の代表格。華やかな手土産やカフェ利用に最適。",
         url: "https://www.quil-fait-bon.com/",
         tabelogUrl: "https://tabelog.com/tokyo/A1310/A131003/13287788/",
       },
@@ -6320,6 +6756,7 @@
         }).addTo(map)
       : L.layerGroup().addTo(map);
     const markers = new Map();
+    let activeArea = "all";
     let activeCategory = "all";
     let activeType = "all";
     let activeVisited = "all";
@@ -6346,7 +6783,9 @@
       parfait: ["パフェ", "アイス", "ジェラート", "かき氷", "焼き氷", "カウンターデザート"],
       baked: ["焼き菓子", "焼菓子", "フィナンシェ", "カヌレ", "マドレーヌ", "クッキー", "ゴーフレット", "サブレ", "リーフパイ", "スコーン"],
       cheesecake: ["チーズケーキ", "フロマージュ", "レアチーズ"],
-      retro_cafe: ["喫茶", "純喫茶", "珈琲", "古民家", "レトロ", "サイフォン", "焙煎"]
+      retro_cafe: ["喫茶", "純喫茶", "珈琲", "古民家", "レトロ", "サイフォン", "焙煎"],
+      matcha: ["抹茶", "和菓子", "あんこ", "白玉", "わらび餅", "ほうじ茶", "和栗", "和スイーツ", "日本茶", "甘味", "羊羹", "どら焼き", "greentea", "matcha"],
+      retro: ["喫茶", "純喫茶", "珈琲", "古民家", "レトロ", "サイフォン", "焙煎", "プリン", "オムライス"]
     };
 
     function escapeHtml(str) {
@@ -6945,9 +7384,13 @@
       const distStr = distance ? t("distanceFromHere").replace("{d}", distance) : "";
       const catLabel = getCategoryLabel(shop.category || "cake");
       const areaLabel = labelFromArea(shop.area);
+      const enName = (window.SHOP_EN_NAMES && window.SHOP_EN_NAMES[shop.name]) || "";
+      const popupTitleHtml = (LOCALE !== "ja" && enName)
+        ? `<span class="name-primary">${escapeHtml(enName)}</span><span class="name-sub-ja">${escapeHtml(shop.name)}</span>`
+        : escapeHtml(shop.name);
       return `
         <div class="popup">
-          <h3>${shop.name}</h3>
+          <h3>${popupTitleHtml}</h3>
           ${imageHtml(shop)}
           <p><strong>${catLabel}</strong>・${areaLabel}・${shop.station} ${shop.walk}</p>
           ${distStr ? `<p><strong>${distStr}</strong></p>` : ""}
@@ -6962,6 +7405,7 @@
             <button class="wishlist-toggle ${wishlist ? "active" : ""}" type="button" data-wishlist-toggle="${encodeURIComponent(shop.name)}">${wishlist ? t("btnWishlistActive") : t("btnWishlistAdd")}</button>
             <button class="visited-toggle ${visited ? "active" : ""}" type="button" data-visited-toggle="${encodeURIComponent(shop.name)}">${visited ? t("btnVisitedActive") : t("btnVisitedAdd")}</button>
           </div>
+          <button class="popup-jump-list-btn" type="button" data-jump-list="${encodeURIComponent(shop.name)}">📋 ${t("btnViewList") || "リスト一覧で見る"}</button>
           <a class="popup-reserve-btn" href="${ikyuUrl(shop)}" target="_blank" rel="noopener sponsored">
             ${t("cardReserveBtn") || "🫖 席・アフタヌーンティー予約（一休）›"}
           </a>
@@ -7004,7 +7448,16 @@
       ].join(" "));
 
       const queryOk = !query || haystack.includes(query);
-      const areaOk = area === "all" || shop.area === area;
+      let areaOk = true;
+      if (activeArea === "ginza") {
+        areaOk = (shop.area === "tokyo-east" && /(銀座|日本橋|有楽町|日比谷|京橋|三越前|新橋)/i.test(shop.name + shop.station + shop.areaLabel + (shop.address || "")));
+      } else if (activeArea === "jiyugaoka") {
+        areaOk = /(自由が丘|九品仏|田園調布|尾山台|奥沢|緑が丘)/i.test(shop.name + shop.station + shop.areaLabel + (shop.address || ""));
+      } else if (activeArea === "kichijoji") {
+        areaOk = /(吉祥寺|西荻窪|三鷹|荻窪)/i.test(shop.name + shop.station + shop.areaLabel + (shop.address || ""));
+      } else if (activeArea !== "all") {
+        areaOk = shop.area === activeArea;
+      }
       const categoryOk = activeCategory === "all" || (shop.category || "cake") === activeCategory;
       const typeOk = activeType === "all" || shop.type.includes(activeType);
       
@@ -7047,6 +7500,10 @@
 
       renderList();
       updateSummary();
+      const mapBtnCount = document.getElementById("mapBtnCount");
+      if (mapBtnCount) {
+        mapBtnCount.textContent = `${filtered.length}件`;
+      }
       // 初回は固定の東京中心ビュー(init時のsetView)のまま。北関東の外れ値に
       // 引っ張られて広域になりすぎるのを避け、絞り込み操作時のみ範囲を合わせる。
       if (initialViewDone && markerShops.length) {
@@ -7074,6 +7531,16 @@
       }
 
       shown.forEach((shop, index) => {
+        if (index > 0 && index % 8 === 0) {
+          const adArticle = document.createElement("article");
+          adArticle.className = "shop-card card-ad";
+          adArticle.style.cssText = "display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:260px;background:#fcfbf9;border:1px dashed #d5cdbf;text-align:center;padding:16px 12px;cursor:default;";
+          adArticle.innerHTML = ''
+            + '<div style="width:100%;min-height:250px;display:flex;justify-content:center;align-items:center;">'
+            + '<ins class="adsbygoogle" style="display:block;width:100%;min-height:250px;" data-ad-client="ca-pub-2515880566682877" data-ad-slot="5783930161" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            + '</div>';
+          list.appendChild(adArticle);
+        }
         const article = document.createElement("article");
         const visited = isVisited(shop);
         const wishlist = isWishlist(shop);
@@ -7101,6 +7568,10 @@
         const cleanScore = shop.score ? escapeHtml(shop.score.replace(/^食べログ\s*/, "")) : "";
         const btnWishlist = wishlist ? t("btnWishlistActive") : t("btnWishlistAdd");
         const btnVisited = visited ? t("btnVisitedActive") : t("btnVisitedAdd");
+        const enName = (window.SHOP_EN_NAMES && window.SHOP_EN_NAMES[shop.name]) || "";
+        const cardTitleHtml = (LOCALE !== "ja" && enName)
+          ? `<span class="name-primary">${escapeHtml(enName)}</span><span class="name-sub-ja">${escapeHtml(shop.name)}</span>`
+          : escapeHtml(shop.name);
 
         article.className = `shop-card${visited ? " visited" : ""}`;
         article.tabIndex = 0;
@@ -7114,7 +7585,7 @@
             </div>
           ` : ""}
           <div class="shop-title">
-            <h3 class="shop-name">${shop.name}</h3>
+            <h3 class="shop-name">${cardTitleHtml}</h3>
             <div class="shop-card-actions">
               <button class="wishlist-toggle ${wishlist ? "active" : ""}" type="button" data-card-wishlist="${encodeURIComponent(shop.name)}" title="${t("visitedWishlist")}">${btnWishlist}</button>
               <button class="visited-toggle ${visited ? "active" : ""}" type="button" data-card-visited="${encodeURIComponent(shop.name)}" title="${t("visitedVisited")}">${btnVisited}</button>
@@ -7139,6 +7610,7 @@
           <div class="shop-card-footer">
             <span class="card-hours-hint">🕒 ${escapeHtml(shop.businessHours || t("hoursNeedConfirm"))}</span>
             <div class="card-footer-links">
+              <a class="card-mini-link card-mini-map" href="${googleMapUrl(shop)}" target="_blank" rel="noopener" title="Googleマップで場所を見る">🗺️ Googleマップ</a>
               <a class="card-mini-link" href="${blogSearchUrl(shop)}" target="_blank" rel="noopener" title="${t("linkBlog")}">${t("linkBlog")}</a>
               ${shop.tabelogUrl ? `<a class="card-mini-link card-mini-tabelog" href="${shop.tabelogUrl}" target="_blank" rel="noopener" title="${t("linkTabelog")}">${t("linkTabelog")}</a>` : ""}
               <a class="card-mini-link card-mini-x" href="${xSearchUrl(shop)}" target="_blank" rel="noopener" title="${t("linkX")}">${t("linkX")}</a>
@@ -7163,6 +7635,11 @@
         });
         list.appendChild(article);
       });
+      try {
+        list.querySelectorAll(".adsbygoogle:not([data-adsbygoogle-status])").forEach(() => {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        });
+      } catch (e) {}
 
       const moreRow = document.getElementById("listMoreRow");
       const moreButton = document.getElementById("showMoreShops");
@@ -7175,7 +7652,23 @@
       updateSummary();
     }
 
-    // Bottom sheet state (mobile)
+    // Mobile view switching between shop list and interactive map
+    function openMapView() {
+      const app = document.querySelector('.app');
+      if (app) app.classList.add('map-active');
+      if (window.map) {
+        setTimeout(() => {
+          map.invalidateSize();
+        }, 80);
+      }
+    }
+
+    function closeMapView() {
+      const app = document.querySelector('.app');
+      if (app) app.classList.remove('map-active');
+    }
+
+    // Bottom sheet state (backward compatibility)
     let sheetState = 'peek';
     function setSheetState(s) {
       sheetState = s;
@@ -7191,8 +7684,7 @@
       const card = document.querySelector(`.shop-card[data-shop-name="${CSS.escape(shopName)}"]`);
       if (card) {
         card.classList.add("active");
-        card.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        if (window.matchMedia('(max-width: 900px)').matches) setSheetState('peek');
+        card.scrollIntoView({ block: "center", behavior: "smooth" });
         return;
       }
       const index = filtered.findIndex(shop => shop.name === shopName);
@@ -7220,11 +7712,20 @@
         marker.openPopup();
       }
       if (window.matchMedia('(max-width: 900px)').matches) {
-        setSheetState('collapsed');
+        openMapView();
       }
     }
 
     document.addEventListener("click", (event) => {
+      const jumpList = event.target.closest("[data-jump-list]");
+      if (jumpList) {
+        event.preventDefault();
+        event.stopPropagation();
+        const shopName = decodeURIComponent(jumpList.dataset.jumpList);
+        closeMapView();
+        highlightCard(shopName);
+        return;
+      }
       const popupToggle = event.target.closest("[data-visited-toggle]");
       if (popupToggle) {
         event.preventDefault();
@@ -7273,7 +7774,7 @@
         let isActive = false;
         if (q === "today") isActive = (activeDay === "today");
         else if (q === "top" || q === "salon" || q === "gift" || q === "depachika") isActive = (activeType === q);
-        else if (q === "shortcake" || q === "montblanc" || q === "chocolat") isActive = (activeMood === q);
+        else if (q === "shortcake" || q === "montblanc" || q === "chocolat" || q === "matcha" || q === "retro") isActive = (activeMood === q);
         chip.classList.toggle("is-active", isActive);
       });
 
@@ -7285,6 +7786,7 @@
     }
 
     function resetFilters() {
+      activeArea = "all";
       activeCategory = "all";
       activeType = "all";
       activeVisited = "all";
@@ -7299,6 +7801,9 @@
       document.getElementById("searchInput").value = "";
       const areaSel = document.getElementById("areaSelect");
       if (areaSel) areaSel.value = "all";
+      document.querySelectorAll("#areaChipsBar [data-area-chip]").forEach(c => {
+        c.classList.toggle("is-active", c.dataset.areaChip === "all");
+      });
       const sortSel = document.getElementById("sortSelect");
       if (sortSel) sortSel.value = "default";
       const curBtn = document.getElementById("currentLocationButton");
@@ -7377,9 +7882,43 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(resetAndRender, searchDebounceMs);
     });
-    document.getElementById("areaSelect").addEventListener("change", () => {
+    document.getElementById("areaSelect").addEventListener("change", (e) => {
+      activeArea = e.target.value;
+      document.querySelectorAll("#areaChipsBar [data-area-chip]").forEach(c => {
+        c.classList.toggle("is-active", c.dataset.areaChip === activeArea);
+      });
       updateQuickChipStates();
       resetAndRender();
+    });
+
+    const areaChipsBar = document.getElementById("areaChipsBar");
+    if (areaChipsBar) {
+      areaChipsBar.addEventListener("click", (event) => {
+        const chip = event.target.closest("[data-area-chip]");
+        if (!chip) return;
+        const area = chip.dataset.areaChip;
+        activeArea = area;
+        document.querySelectorAll("#areaChipsBar [data-area-chip]").forEach(c => {
+          c.classList.toggle("is-active", c === chip);
+        });
+        const areaSelect = document.getElementById("areaSelect");
+        if (areaSelect) {
+          if (["tokyo-east", "tokyo-west", "tokyo-south", "tokyo-north", "kanagawa", "saitama", "chiba", "north-kanto", "all"].includes(area)) {
+            areaSelect.value = area;
+          } else {
+            areaSelect.value = "all";
+          }
+        }
+        updateQuickChipStates();
+        resetAndRender();
+      });
+    }
+
+    document.getElementById("openMapBtn")?.addEventListener("click", () => {
+      openMapView();
+    });
+    document.getElementById("closeMapBtn")?.addEventListener("click", () => {
+      closeMapView();
     });
     document.getElementById("resetFilters").addEventListener("click", resetFilters);
     document.getElementById("currentLocationButton").addEventListener("click", () => locateUser({ moveMap: true, sortNearby: false }));
@@ -7414,7 +7953,7 @@
         } else if (q === "top" || q === "salon" || q === "gift" || q === "depachika") {
           activeType = activeType === q ? "all" : q;
           setActiveChip("#typeChips", "type", activeType);
-        } else if (q === "shortcake" || q === "montblanc" || q === "chocolat") {
+        } else if (q === "shortcake" || q === "montblanc" || q === "chocolat" || q === "matcha" || q === "retro") {
           activeMood = activeMood === q ? "all" : q;
           setActiveChip("#moodChips", "mood", activeMood);
         }
